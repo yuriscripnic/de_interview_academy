@@ -26,7 +26,7 @@ function renderShell(path = "/") {
 
 test("desktop layout shows unified primary navigation", () => {
   renderShell();
-  expect(screen.getByText("Interview Academy")).toBeInTheDocument();
+  expect(screen.getByText("DE Interview Academy")).toBeInTheDocument();
   expect(screen.getByText("Dashboard content")).toBeInTheDocument();
   const navs = screen.getAllByRole("navigation", { name: "Primary" });
   expect(navs).toHaveLength(1);

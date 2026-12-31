@@ -1,9 +1,9 @@
-# CLAUDE.md — Interview Academy
+# CLAUDE.md — DE Interview Academy
 
 Unified local interview-prep app: one FastAPI backend + one React/Vite SPA
 serving both DSA Academy and DE Academy with shared code. Design:
-`docs/superpowers/specs/2026-12-31-interview-academy-design.md`; plan:
-`docs/superpowers/plans/2026-12-31-interview-academy.md`. Original repos
+`docs/superpowers/specs/2026-12-31-de-interview-academy-design.md`; plan:
+`docs/superpowers/plans/2026-12-31-de-interview-academy.md`. Original repos
 `../dsa_academy` and `../de_academy` stay untouched.
 
 ## Commands
@@ -98,6 +98,6 @@ serving both DSA Academy and DE Academy with shared code. Design:
   recording a run/submit/trace deletes the draft. Draft writes never create
   attempts/XP/streaks.
 - Toolbar first four controls are ← ↑ ↓ →; editor settings key is
-  `interview-academy:editor-settings`.
+  `de-interview-academy:editor-settings`.
 - PySpark tests need Java 17 (`make setup-jre`); full `make check` runs both
   backend suites (incl PySpark) and all frontend tests.

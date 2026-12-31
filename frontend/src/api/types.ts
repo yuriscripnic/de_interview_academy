@@ -1,4 +1,4 @@
-// Shared API types for Interview Academy (DSA + DE).
+// Shared API types for DE Interview Academy (DSA + DE).
 
 export interface CaseResult {
   name: string;

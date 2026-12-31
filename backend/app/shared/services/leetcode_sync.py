@@ -153,7 +153,7 @@ def main() -> None:
         print(f"LeetCode fetch failed: {exc}", file=sys.stderr)
         print(
             "Hint: check LEETCODE_SESSION and LEETCODE_CSRF_TOKEN in "
-            "interview_academy/.env (never commit real cookies), then run "
+            "de_interview_academy/.env (never commit real cookies), then run "
             "`make fetch-leetcode` again.",
             file=sys.stderr,
         )

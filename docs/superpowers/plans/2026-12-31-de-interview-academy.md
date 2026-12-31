@@ -1,14 +1,14 @@
-# Interview Academy Unified App Implementation Plan
+# DE Interview Academy Unified App Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build `/home/yss/workspace/interview_academy`: one FastAPI backend + one React/Vite SPA serving both DSA Academy and DE Academy with shared code.
+**Goal:** Build `/home/yss/workspace/de_interview_academy`: one FastAPI backend + one React/Vite SPA serving both DSA Academy and DE Academy with shared code.
 
 **Architecture:** Single FastAPI app with `app.shared`, `app.dsa`, `app.de` packages; three SQLite DBs (DSA, DE, LeetCode); API namespaces `/api/dsa`, `/api/de`, shared `/api/meta` + `/api/leetcode`. Single React SPA with shared components under `src/components|hooks|lib|api`, domain sections under `src/dsa`, `src/de`, unified `AppShell`/`Dashboard`/`LeetCodeBank`.
 
 **Tech Stack:** Python 3.12, FastAPI, SQLAlchemy async + aiosqlite, DuckDB, PySpark, pytest; React 19, Vite, TypeScript, CodeMirror, TanStack Query, Tailwind, vitest.
 
-**Spec:** `docs/superpowers/specs/2026-12-31-interview-academy-design.md`
+**Spec:** `docs/superpowers/specs/2026-12-31-de-interview-academy-design.md`
 
 ## Global Constraints
 
@@ -32,7 +32,7 @@
 
 ### Task 1: Scaffold new project and copy assets
 
-- [ ] Create `interview_academy/{backend/app,backend/tests,frontend,content,data,scrap_data,docs}`.
+- [ ] Create `de_interview_academy/{backend/app,backend/tests,frontend,content,data,scrap_data,docs}`.
 - [ ] Copy `dsa_academy/content` -> `content/dsa`, `de_academy/content` -> `content/de`, `de_academy/scrap_data/leetcode/catalog.json` -> `scrap_data/leetcode/`.
 - [ ] Copy `dsa_academy/data/dsa-academy.db` -> `data/dsa-academy.db`, `de_academy/data/de-academy.db` -> `data/de-academy.db`.
 - [ ] Create unified `backend/pyproject.toml` (union deps incl duckdb, pyspark), `frontend/package.json` (union deps incl `@codemirror/lang-sql`) plus tsconfig/vite/index.html/components.json/.oxlintrc from base.

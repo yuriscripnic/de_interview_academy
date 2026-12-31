@@ -240,7 +240,7 @@ test("editor settings reconfigure the editor without losing content", async () =
   );
   await waitFor(() => {
     const stored = JSON.parse(
-      window.localStorage.getItem("interview-academy:editor-settings") ?? "{}",
+      window.localStorage.getItem("de-interview-academy:editor-settings") ?? "{}",
     );
     expect(stored.fontSize).toBe(15);
   });

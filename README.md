@@ -1,4 +1,4 @@
-# Interview Academy
+# DE Interview Academy
 
 Unified local interview-prep web application combining **DSA Academy**
 (algorithm patterns, problems, quiz, interview practice, Algorithm Playground)
@@ -10,8 +10,8 @@ FastAPI backend and one React/Vite SPA with shared code.
 - One frontend (`frontend/src` shared components/hooks + `src/dsa` + `src/de`)
 - One port pair: backend `8000`, frontend `5173`
 
-Design: `docs/superpowers/specs/2026-12-31-interview-academy-design.md`
-Plan: `docs/superpowers/plans/2026-12-31-interview-academy.md`
+Design: `docs/superpowers/specs/2026-12-31-de-interview-academy-design.md`
+Plan: `docs/superpowers/plans/2026-12-31-de-interview-academy.md`
 
 ## What is included
 

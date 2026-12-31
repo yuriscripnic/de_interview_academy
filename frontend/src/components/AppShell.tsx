@@ -55,7 +55,7 @@ export function AppShell() {
           }`}
         >
           <Link to="/" className="text-lg font-semibold tracking-wide text-gold">
-            Interview Academy
+            DE Interview Academy
           </Link>
           {isPhone ? null : (
             <nav aria-label="Primary" className="flex gap-5 text-sm text-muted">

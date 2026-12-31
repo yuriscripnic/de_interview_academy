@@ -1,4 +1,4 @@
-# Interview Academy — Unified DSA + DE App Design
+# DE Interview Academy — Unified DSA + DE App Design
 
 Date: 2026-12-31
 Status: Draft for approval
@@ -17,7 +17,7 @@ apps with substantial duplicated code. Measured overlap before this project:
 
 The user wants a new single unified web application that serves both curricula
 with common shared code to diminish redundancy, located at
-`/home/yss/workspace/interview_academy`.
+`/home/yss/workspace/de_interview_academy`.
 
 ## Goals
 
@@ -63,7 +63,7 @@ with common shared code to diminish redundancy, located at
 ### Project layout
 
 ```text
-interview_academy/
+de_interview_academy/
   Makefile
   start.sh
   README.md
@@ -236,7 +236,7 @@ interview_academy/
 
 ## Calls made by the builder (not user decisions)
 
-- Project root name/path: `/home/yss/workspace/interview_academy`.
+- Project root name/path: `/home/yss/workspace/de_interview_academy`.
 - Keep three SQLite files (two existing domain DBs + shared LeetCode DB)
   rather than merging schemas; preserves existing progress and domain rules.
 - Domain API prefixes `/api/dsa` and `/api/de`; unified `/api/meta`

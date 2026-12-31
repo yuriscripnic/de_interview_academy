@@ -1,7 +1,7 @@
 [project]
-name = "interview-academy"
+name = "de-interview-academy"
 version = "0.1.0"
-description = "Interview Academy local backend (DSA + DE)"
+description = "DE Interview Academy local backend (DSA + DE)"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115",

@@ -11,7 +11,7 @@ afterEach(() => {
 
 test("renders the unified app shell and the 404 route", async () => {
   renderWithQuery(<App />, "/missing");
-  expect(screen.getByText("Interview Academy")).toBeInTheDocument();
+  expect(screen.getByText("DE Interview Academy")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "DSA" })).toHaveAttribute(
     "href",
     "/dsa/patterns",

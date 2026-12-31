@@ -87,7 +87,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             await shared_engine.dispose()
 
     app = FastAPI(
-        title="Interview Academy",
+        title="DE Interview Academy",
         version=settings.app_version,
         lifespan=lifespan,
     )

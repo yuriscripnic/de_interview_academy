@@ -12,7 +12,7 @@ export const DEFAULT_EDITOR_SETTINGS: EditorSettings = {
   theme: "dark",
 };
 
-export const EDITOR_SETTINGS_KEY = "interview-academy:editor-settings";
+export const EDITOR_SETTINGS_KEY = "de-interview-academy:editor-settings";
 
 const MIN_FONT_SIZE = 12;
 const MAX_FONT_SIZE = 20;

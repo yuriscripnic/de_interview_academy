@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the Interview Academy development servers (FastAPI API + Vite UI).
+# Start the DE Interview Academy development servers (FastAPI API + Vite UI).
 #
 # Usage:
 #   ./start.sh                 # start backend and frontend
