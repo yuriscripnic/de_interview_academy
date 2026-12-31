@@ -19,6 +19,8 @@ def test_startup_fails_on_missing_content_file(tmp_path):
     app = create_app(
         Settings(
             dsa_db_path=tmp_path / "db.sqlite",
+            de_db_path=tmp_path / "de.sqlite",
+            leetcode_db_path=tmp_path / "leetcode.sqlite",
             dsa_content_dir=content,
             frontend_dist=None,
             tutor_provider="none",
@@ -39,6 +41,8 @@ def test_startup_fails_on_unknown_technique_project(tmp_path):
     app = create_app(
         Settings(
             dsa_db_path=tmp_path / "db.sqlite",
+            de_db_path=tmp_path / "de.sqlite",
+            leetcode_db_path=tmp_path / "leetcode.sqlite",
             dsa_content_dir=content,
             frontend_dist=None,
             tutor_provider="none",

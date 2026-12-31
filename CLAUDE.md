@@ -63,15 +63,17 @@ serving both DSA Academy and DE Academy with shared code. Design:
   `language: "python" | "sql"`), merged `ResultsPanel` (output + SQL tables +
   mistake picker/debrief), merged `ProblemStatement` (optional examples),
   `AppShell` (primary nav Dashboard/DSA/DE/Bank + section sub-nav + mobile
-  bottom bar), `usePeriodicSave`, layout/editor/sse hooks, LeetCode components
+  bottom bar), `usePeriodicSave`, layout/editor/sse hooks, shared stream hook
+  bases (`useTutorStream`, `useInterviewStream`), LeetCode components
   and `hooks/leetcode.ts`.
 - `dsa/` — DSA pages (`Patterns`, `Problem`, `Quiz`, `Interview`, `Playground`),
   DSA components (playground/*, interview/*, TutorPanel, PatternCard,
-  ContinueCard, RecentActivity), DSA hooks (`queries`, `playground`,
-  `useTutorStream`, `useInterviewStream`).
+  ContinueCard, RecentActivity), DSA hooks (`queries`, `playground`, thin
+  wrappers over shared `useTutorStream`/`useInterviewStream`).
 - `de/` — DE pages (`Tracks`, `Question`, `Study`, `Quiz`, `Interview`), DE
   components (ApproachPanel, QuizRunner, StudyPanel, TrackCard, interview/*,
-  TutorPanel), DE hooks (`queries`, `useTutorStream`, `useInterviewStream`).
+  TutorPanel), DE hooks (`queries`, thin wrappers over shared
+  `useTutorStream`/`useInterviewStream`).
 - `pages/` — unified `Dashboard` (fetches `/api/dsa/dashboard` +
   `/api/de/dashboard`, per-domain stats, combined recent activity),
   `LeetCodeBank` (`/api/leetcode`), `NotFound`.

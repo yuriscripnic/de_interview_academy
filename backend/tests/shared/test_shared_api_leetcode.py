@@ -1,15 +1,14 @@
+import json
 from datetime import UTC, datetime
-from pathlib import Path
 
 from asgi_lifespan import LifespanManager
-from content_fixtures import write_fixture_content
+from conftest import make_settings
 from httpx import ASGITransport, AsyncClient
 
 from app.config import Settings
 from app.main import create_app
 from app.shared.services.leetcode_bank import LeetCodeBank, LeetCodeQuestionRow
-
-ROOT = Path(__file__).resolve().parents[3]
+from app.shared.services.leetcode_import import import_catalog
 
 ATTRIBUTION = "Fetched from LeetCode for personal study use; not original content."
 
@@ -147,24 +146,62 @@ async def test_list_filters_pagination_and_detail(client, app):
     assert (await client.get("/api/leetcode/questions/nope")).status_code == 404
 
 
+async def test_import_catalog_dump(tmp_path):
+    catalog_path = tmp_path / "catalog.json"
+    catalog_path.write_text(
+        json.dumps(
+            {
+                "catalog": [
+                    {
+                        "frontend_id": 175,
+                        "title": "Combine Two Tables",
+                        "slug": "combine-two-tables",
+                        "difficulty": "Easy",
+                        "tags": [{"name": "Database", "slug": "database"}],
+                        "ac_rate": 80.2,
+                        "paid_only": False,
+                        "study_plans": ["top-sql-50"],
+                        "user_status": "todo",
+                    }
+                ],
+                "statements": {
+                    "combine-two-tables": {
+                        "markdown": "Select columns.",
+                        "example_testcases": "Person table",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    settings = Settings(
+        _env_file=None,
+        dsa_db_path=tmp_path / "dsa.sqlite",
+        de_db_path=tmp_path / "de.sqlite",
+        leetcode_db_path=tmp_path / "leetcode.sqlite",
+        leetcode_data_dir=tmp_path,
+    )
+    assert await import_catalog(settings, catalog_path) == 1
+    from app.shared.db.session import create_engine, session_factory
+
+    engine = create_engine(settings.leetcode_db_path)
+    try:
+        bank = LeetCodeBank(session_factory(settings.leetcode_db_path, engine=engine))
+        row = await bank.get_question("combine-two-tables")
+    finally:
+        await engine.dispose()
+    assert row is not None
+    assert row.difficulty == "easy"
+    assert row.statement_markdown == "Select columns."
+    assert row.study_plans == ["top-sql-50"]
+
+
 async def test_responses_never_include_cookie_value(tmp_path, monkeypatch):
     secret = "LEETCODE-SESSION-SECRET-VALUE"
     csrf = "LEETCODE-CSRF-SECRET-VALUE"
     monkeypatch.setenv("LEETCODE_SESSION", secret)
     monkeypatch.setenv("LEETCODE_CSRF_TOKEN", csrf)
-    content_dir = tmp_path / "content"
-    write_fixture_content(content_dir)
-    app = create_app(
-        Settings(
-            _env_file=None,
-            dsa_db_path=tmp_path / "dsa.sqlite",
-            de_db_path=tmp_path / "de.sqlite",
-            leetcode_db_path=tmp_path / "leetcode.sqlite",
-            dsa_content_dir=ROOT / "content" / "dsa",
-            de_content_dir=content_dir,
-            tutor_provider="none",
-        )
-    )
+    app = create_app(make_settings(tmp_path))
     async with LifespanManager(app), AsyncClient(
         transport=ASGITransport(app=app), base_url="http://test"
     ) as client:
