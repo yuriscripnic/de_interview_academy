@@ -1,0 +1,14 @@
+slug: generators-lazy-pipelines
+title: 'Generators: `yield`, generator expressions, lazy pipelines'
+track: python
+topic: streams-and-files
+type: conceptual
+difficulty: intermediate
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- streams-and-files
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-8

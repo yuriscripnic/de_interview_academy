@@ -1,0 +1,10 @@
+hints:
+- level: 1
+  text: Parse dates with date.fromisoformat and remove duplicates with a set.
+- level: 2
+  text: Sort the unique dates ascending before counting runs.
+- level: 3
+  text: 'Walk adjacent pairs: if day - previous == timedelta(days=1), increment current;
+    else reset to 1.'
+- level: 4
+  text: Return the maximum run, with 0 for empty input and 1 for a single date.

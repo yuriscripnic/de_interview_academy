@@ -1,0 +1,19 @@
+slug: windowed-hit-counter
+title: Windowed Hit Counter
+track: python
+topic: pipelines-and-design
+type: coding
+difficulty: intermediate
+estimated_minutes: 18
+tags:
+- deque
+- sliding-window
+- rate-limiting
+engine: python
+function_name: HitCounter
+parameters:
+- name: window_seconds
+  type: int
+return_type: HitCounter
+time_complexity: O(1) amortized
+space_complexity: O(hits in window)

@@ -1,0 +1,182 @@
+cases:
+- name: visible-valid-and-invalid
+  args:
+  - - id: 1
+      name: a
+    - id: x
+      name: 5
+  - id:
+      type: int
+      required: true
+    name:
+      type: str
+  expected:
+    valid:
+    - id: 1
+      name: a
+    errors:
+    - index: 1
+      reasons:
+      - type:id:int
+      - type:name:str
+  visible: true
+- name: visible-empty-records
+  args:
+  - []
+  - id:
+      type: int
+  expected:
+    valid: []
+    errors: []
+  visible: true
+- name: visible-empty-schema
+  args:
+  - - a: 1
+    - b: 2
+  - {}
+  expected:
+    valid:
+    - a: 1
+    - b: 2
+    errors: []
+  visible: true
+- name: hidden-required-missing
+  args:
+  - - {}
+    - id: 1
+  - id:
+      type: int
+      required: true
+    opt:
+      type: str
+  expected:
+    valid:
+    - id: 1
+    errors:
+    - index: 0
+      reasons:
+      - missing:id
+  visible: false
+- name: hidden-bool-not-int
+  args:
+  - - n: true
+    - n: 1
+    - n: false
+  - n:
+      type: int
+  expected:
+    valid:
+    - n: 1
+    errors:
+    - index: 0
+      reasons:
+      - type:n:int
+    - index: 2
+      reasons:
+      - type:n:int
+  visible: false
+- name: hidden-float-accepts-int
+  args:
+  - - x: 1
+    - x: 1.5
+    - x: true
+    - x: '2'
+  - x:
+      type: float
+  expected:
+    valid:
+    - x: 1
+    - x: 1.5
+    errors:
+    - index: 2
+      reasons:
+      - type:x:float
+    - index: 3
+      reasons:
+      - type:x:float
+  visible: false
+- name: hidden-range-and-min-length
+  args:
+  - - n: 0
+    - n: 10
+    - n: 11
+    - s: ab
+    - s: abc
+  - n:
+      type: int
+      min: 0
+      max: 10
+    s:
+      type: str
+      min_length: 3
+  expected:
+    valid:
+    - n: 0
+    - n: 10
+    - s: abc
+    errors:
+    - index: 2
+      reasons:
+      - range:n
+    - index: 3
+      reasons:
+      - min_length:s
+  visible: false
+- name: hidden-multiple-reasons-order
+  args:
+  - - a: x
+      c: 5.5
+    - b: 3
+  - a:
+      type: int
+      required: true
+    b:
+      type: str
+      required: true
+    c:
+      type: int
+      max: 5
+  expected:
+    valid: []
+    errors:
+    - index: 0
+      reasons:
+      - type:a:int
+      - missing:b
+      - type:c:int
+    - index: 1
+      reasons:
+      - missing:a
+      - type:b:str
+  visible: false
+- name: hidden-extra-fields-preserved
+  args:
+  - - id: 2
+      extra: kept
+  - id:
+      type: int
+      required: true
+  expected:
+    valid:
+    - id: 2
+      extra: kept
+    errors: []
+  visible: false
+- name: hidden-bool-accepts-only-bool
+  args:
+  - - b: 1
+    - b: true
+    - b: 'true'
+  - b:
+      type: bool
+  expected:
+    valid:
+    - b: true
+    errors:
+    - index: 0
+      reasons:
+      - type:b:bool
+    - index: 2
+      reasons:
+      - type:b:bool
+  visible: false

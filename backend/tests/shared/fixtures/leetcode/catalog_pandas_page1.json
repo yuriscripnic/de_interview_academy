@@ -1,0 +1,32 @@
+{
+  "data": {
+    "problemsetQuestionList": {
+      "total": 2,
+      "questions": [
+        {
+          "acRate": 76.4,
+          "difficulty": "Easy",
+          "frontendQuestionId": "175",
+          "paidOnly": false,
+          "title": "Combine Two Tables",
+          "titleSlug": "combine-two-tables",
+          "topicTags": [
+            {"name": "Database", "slug": "database"},
+            {"name": "Pandas", "slug": "pandas"}
+          ],
+          "status": "ac"
+        },
+        {
+          "acRate": 71.2,
+          "difficulty": "Easy",
+          "frontendQuestionId": "2883",
+          "paidOnly": false,
+          "title": "Drop Missing Data",
+          "titleSlug": "drop-missing-data",
+          "topicTags": [{"name": "Pandas", "slug": "pandas"}],
+          "status": "notac"
+        }
+      ]
+    }
+  }
+}

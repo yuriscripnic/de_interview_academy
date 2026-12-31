@@ -1,0 +1,19 @@
+slug: wide-narrow-aggregate
+title: Narrow Filter Then Wide Aggregate
+track: pyspark
+topic: transformations
+type: coding
+difficulty: beginner
+estimated_minutes: 12
+tags:
+- narrow-vs-wide
+- group-by
+- dataframe
+engine: pyspark
+function_name: category_totals
+parameters:
+- name: sales
+  type: DataFrame
+return_type: DataFrame
+time_complexity: O(n) scan + one shuffle
+space_complexity: O(distinct categories)

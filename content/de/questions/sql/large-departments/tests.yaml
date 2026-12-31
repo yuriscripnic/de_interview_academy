@@ -1,0 +1,87 @@
+schema: 'CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR);
+
+  INSERT INTO employees VALUES
+
+  (1, ''Alice'', ''Engineering''),
+
+  (2, ''Bob'', ''Engineering''),
+
+  (3, ''Carol'', ''Engineering''),
+
+  (4, ''Dave'', ''Engineering''),
+
+  (5, ''Eve'', ''Engineering''),
+
+  (6, ''Frank'', ''HR''),
+
+  (7, ''Grace'', ''Sales''),
+
+  (8, ''Heidi'', ''Sales''),
+
+  (9, ''Ivan'', ''Sales''),
+
+  (10, ''Judy'', ''Sales''),
+
+  (11, ''Mallory'', ''Sales''),
+
+  (12, ''Niaj'', ''Sales''),
+
+  (13, ''Olivier'', ''Sales''),
+
+  (14, ''Peggy'', ''HR''),
+
+  (15, ''Sybil'', ''HR'');'
+cases:
+- name: visible-sample
+  expected:
+  - - Sales
+    - 7
+  visible: true
+  order_matters: false
+- name: visible-boundary-six
+  expected:
+  - - Six
+    - 6
+  visible: true
+  order_matters: false
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR); INSERT
+    INTO employees VALUES (1,'A','Six'),(2,'B','Six'),(3,'C','Six'),(4,'D','Six'),(5,'E','Six'),(6,'F','Six'),(7,'G','Five'),(8,'H','Five'),(9,'I','Five'),(10,'J','Five'),(11,'K','Five');
+- name: hidden-empty-table
+  expected: []
+  visible: false
+  order_matters: false
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR);
+- name: hidden-multiple-large
+  expected:
+  - - D1
+    - 6
+  - - D2
+    - 7
+  visible: false
+  order_matters: false
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR); INSERT
+    INTO employees VALUES (1,'A','D1'),(2,'B','D1'),(3,'C','D1'),(4,'D','D1'),(5,'E','D1'),(6,'F','D1'),(7,'G','D2'),(8,'H','D2'),(9,'I','D2'),(10,'J','D2'),(11,'K','D2'),(12,'L','D2'),(13,'M','D2'),(14,'N','D3');
+- name: hidden-none-qualify
+  expected: []
+  visible: false
+  order_matters: false
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR); INSERT
+    INTO employees VALUES (1,'A','X'),(2,'B','X'),(3,'C','X'),(4,'D','X'),(5,'E','X');
+- name: hidden-single-large-dept
+  expected:
+  - - Big
+    - 9
+  visible: false
+  order_matters: false
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR); INSERT
+    INTO employees VALUES (1,'A','Big'),(2,'B','Big'),(3,'C','Big'),(4,'D','Big'),(5,'E','Big'),(6,'F','Big'),(7,'G','Big'),(8,'H','Big'),(9,'I','Big');
+- name: hidden-many-small
+  expected:
+  - - C
+    - 6
+  - - D
+    - 6
+  visible: false
+  order_matters: false
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR); INSERT
+    INTO employees VALUES (1,'A','A'),(2,'B','A'),(3,'C','B'),(4,'D','C'),(5,'E','C'),(6,'F','C'),(7,'G','C'),(8,'H','C'),(9,'I','C'),(10,'J','D'),(11,'K','D'),(12,'L','D'),(13,'M','D'),(14,'N','D'),(15,'O','D');

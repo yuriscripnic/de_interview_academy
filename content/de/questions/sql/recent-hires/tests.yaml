@@ -1,0 +1,120 @@
+schema: 'CREATE TABLE report_date (day DATE);
+
+  INSERT INTO report_date VALUES (DATE ''2026-10-21'');
+
+  CREATE TABLE employees (id INTEGER, name VARCHAR, hire_date DATE);
+
+  INSERT INTO employees VALUES
+
+  (1, ''Alice'', DATE ''2026-08-01''),
+
+  (2, ''Bob'', DATE ''2026-10-15''),
+
+  (3, ''Carol'', DATE ''2026-04-01''),
+
+  (4, ''Dave'', DATE ''2025-12-01''),
+
+  (5, ''Eve'', DATE ''2026-04-21''),
+
+  (6, ''Frank'', DATE ''2024-01-01'');'
+cases:
+- name: visible-sample
+  expected:
+  - - 2
+    - Bob
+    - '2026-10-15'
+  - - 1
+    - Alice
+    - '2026-08-01'
+  - - 5
+    - Eve
+    - '2026-04-21'
+  visible: true
+  order_matters: true
+- name: visible-boundary-inclusive
+  expected:
+  - - 4
+    - Newer
+    - '2026-03-01'
+  - - 3
+    - New
+    - '2026-01-01'
+  - - 2
+    - Edge
+    - '2025-09-15'
+  visible: true
+  order_matters: true
+  schema: CREATE TABLE report_date (day DATE); INSERT INTO report_date VALUES (DATE
+    '2026-03-15'); CREATE TABLE employees (id INTEGER, name VARCHAR, hire_date DATE);
+    INSERT INTO employees VALUES (1, 'Old', DATE '2025-09-14'), (2, 'Edge', DATE '2025-09-15'),
+    (3, 'New', DATE '2026-01-01'), (4, 'Newer', DATE '2026-03-01');
+- name: hidden-same-day-ties
+  expected:
+  - - 2
+    - B
+    - '2026-06-15'
+  - - 1
+    - A
+    - '2026-03-01'
+  - - 3
+    - C
+    - '2026-03-01'
+  - - 5
+    - E
+    - '2025-12-31'
+  - - 4
+    - D
+    - '2025-12-30'
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE report_date (day DATE); INSERT INTO report_date VALUES (DATE
+    '2026-06-30'); CREATE TABLE employees (id INTEGER, name VARCHAR, hire_date DATE);
+    INSERT INTO employees VALUES (3, 'C', DATE '2026-03-01'), (1, 'A', DATE '2026-03-01'),
+    (2, 'B', DATE '2026-06-15'), (4, 'D', DATE '2025-12-30'), (5, 'E', DATE '2025-12-31');
+- name: hidden-month-end
+  expected:
+  - - 4
+    - Aug31
+    - '2025-08-31'
+  - - 3
+    - Mar01
+    - '2025-03-01'
+  - - 2
+    - Feb28
+    - '2025-02-28'
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE report_date (day DATE); INSERT INTO report_date VALUES (DATE
+    '2025-08-31'); CREATE TABLE employees (id INTEGER, name VARCHAR, hire_date DATE);
+    INSERT INTO employees VALUES (1, 'Feb27', DATE '2025-02-27'), (2, 'Feb28', DATE
+    '2025-02-28'), (3, 'Mar01', DATE '2025-03-01'), (4, 'Aug31', DATE '2025-08-31');
+- name: hidden-none
+  expected: []
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE report_date (day DATE); INSERT INTO report_date VALUES (DATE
+    '2026-10-21'); CREATE TABLE employees (id INTEGER, name VARCHAR, hire_date DATE);
+    INSERT INTO employees VALUES (1, 'A', DATE '2020-01-01'), (2, 'B', DATE '2026-03-01');
+- name: hidden-year-boundary
+  expected:
+  - - 4
+    - D
+    - '2026-01-15'
+  - - 3
+    - C
+    - '2025-12-31'
+  - - 2
+    - B
+    - '2025-07-15'
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE report_date (day DATE); INSERT INTO report_date VALUES (DATE
+    '2026-01-15'); CREATE TABLE employees (id INTEGER, name VARCHAR, hire_date DATE);
+    INSERT INTO employees VALUES (1, 'A', DATE '2025-07-14'), (2, 'B', DATE '2025-07-15'),
+    (3, 'C', DATE '2025-12-31'), (4, 'D', DATE '2026-01-15');
+- name: hidden-empty-table
+  expected: []
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE report_date (day DATE); INSERT INTO report_date VALUES (DATE
+    '2026-10-21'); CREATE TABLE employees (id INTEGER, name VARCHAR, hire_date DATE);

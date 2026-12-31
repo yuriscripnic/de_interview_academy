@@ -1,0 +1,46 @@
+cases:
+- name: visible-swiss
+  args:
+  - swiss
+  expected: w
+  visible: true
+- name: visible-none
+  args:
+  - aabbcc
+  expected: null
+  visible: true
+- name: visible-single
+  args:
+  - z
+  expected: z
+  visible: true
+- name: hidden-empty
+  args:
+  - ''
+  expected: null
+  visible: false
+- name: hidden-leetcode
+  args:
+  - leetcode
+  expected: l
+  visible: false
+- name: hidden-two-pairs
+  args:
+  - aabb
+  expected: null
+  visible: false
+- name: hidden-interview
+  args:
+  - interview
+  expected: n
+  visible: false
+- name: hidden-abcab
+  args:
+  - abcab
+  expected: c
+  visible: false
+- name: hidden-zaz
+  args:
+  - zaz
+  expected: a
+  visible: false

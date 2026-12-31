@@ -1,0 +1,10 @@
+hints:
+- level: 1
+  text: Group employees by department and count rows per group with COUNT(*).
+- level: 2
+  text: Filter counts after grouping using HAVING, not WHERE.
+- level: 3
+  text: 'The threshold is strict: HAVING COUNT(*) > 5 excludes exactly 5.'
+- level: 4
+  text: Keep the output columns named department and headcount; row order does not
+    matter.

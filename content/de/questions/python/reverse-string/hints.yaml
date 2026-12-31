@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Start from the last index and walk backwards to 0.
+- level: 2
+  text: Collect characters in a list rather than concatenating strings in a loop.
+- level: 3
+  text: Join the list once with ''.join(chars) at the end.
+- level: 4
+  text: Return an empty string for empty input; handle single characters naturally.

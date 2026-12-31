@@ -1,0 +1,23 @@
+slug: lineage-shortest-path
+title: 'Lineage: Shortest Path'
+track: python
+topic: data-lineage
+type: coding
+difficulty: intermediate
+estimated_minutes: 15
+tags:
+- graphs
+- bfs
+- data-lineage
+engine: python
+function_name: shortest_path
+parameters:
+- name: edges
+  type: list[list[str]]
+- name: source
+  type: str
+- name: target
+  type: str
+return_type: list[str] | None
+time_complexity: O(V + E)
+space_complexity: O(V)

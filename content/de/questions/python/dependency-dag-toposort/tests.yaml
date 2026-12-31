@@ -1,0 +1,121 @@
+cases:
+- name: visible-basic
+  args:
+  - - a
+    - b
+    - c
+  - - - a
+      - c
+    - - b
+      - c
+  expected:
+  - a
+  - b
+  - c
+  visible: true
+- name: visible-lexicographic
+  args:
+  - - d
+    - b
+    - c
+    - a
+  - - - a
+      - d
+  expected:
+  - a
+  - b
+  - c
+  - d
+  visible: true
+- name: visible-empty
+  args:
+  - []
+  - []
+  expected: []
+  visible: true
+- name: hidden-cycle
+  args:
+  - - a
+    - b
+    - c
+  - - - a
+      - b
+    - - b
+      - c
+    - - c
+      - a
+  expected: null
+  visible: false
+- name: hidden-self-loop
+  args:
+  - - a
+    - b
+  - - - a
+      - a
+    - - a
+      - b
+  expected: null
+  visible: false
+- name: hidden-unknown-node
+  args:
+  - - a
+    - b
+  - - - a
+      - z
+  expected: null
+  visible: false
+- name: hidden-diamond
+  args:
+  - - a
+    - b
+    - c
+    - d
+  - - - a
+      - b
+    - - a
+      - c
+    - - b
+      - d
+    - - c
+      - d
+  expected:
+  - a
+  - b
+  - c
+  - d
+  visible: false
+- name: hidden-duplicate-edges
+  args:
+  - - a
+    - b
+    - c
+  - - - a
+      - b
+    - - a
+      - b
+    - - b
+      - c
+  expected:
+  - a
+  - b
+  - c
+  visible: false
+- name: hidden-disconnected
+  args:
+  - - c
+    - a
+    - b
+  - - - a
+      - b
+  expected:
+  - a
+  - b
+  - c
+  visible: false
+- name: hidden-single-node
+  args:
+  - - a
+  - []
+  expected:
+  - a
+  visible: false

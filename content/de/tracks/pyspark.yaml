@@ -1,0 +1,25 @@
+slug: pyspark
+title: PySpark
+order: 3
+description: Spark DataFrame transformations, partitioning, shuffles, missing values,
+  and window functions.
+topics:
+- slug: fundamentals
+  title: Fundamentals
+  description: DataFrames, schemas, lazy evaluation, and actions.
+- slug: transformations
+  title: Transformations
+  description: Filters, selects, aggregations, and joins.
+- slug: partitioning-and-performance
+  title: Partitioning & Performance
+  description: Narrow vs wide, shuffles, repartition, coalesce, and caching.
+- slug: missing-data
+  title: Missing Data
+  description: Null counting, filtering, and filling missing values.
+- slug: window-functions
+  title: Window Functions
+  description: Per-group rankings and top-N queries with Window specs.
+notes:
+- Narrow transformations stay in each partition; wide ones trigger a shuffle.
+- Prefer Window functions over collect-and-sort on the driver.
+- Cache or persist only reused intermediate results.

@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: Use the one-row report_date table to get the reference date; you need a cutoff
+    six calendar months earlier.
+- level: 2
+  text: Compare hire_date directly with the computed boundary using >= so the boundary
+    date counts as recent.
+- level: 3
+  text: Avoid wrapping hire_date in a function like DATEDIFF; that breaks index usage.
+- level: 4
+  text: Order by hire_date DESC, then id ASC for deterministic ties.

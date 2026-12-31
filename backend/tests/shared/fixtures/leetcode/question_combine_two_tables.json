@@ -1,0 +1,12 @@
+{
+  "data": {
+    "question": {
+      "questionId": "175",
+      "title": "Combine Two Tables",
+      "titleSlug": "combine-two-tables",
+      "content": "<p>Table: <code>Person</code></p><pre><code>+-------------+\n| personId    |\n+-------------+</code></pre><ul><li>first</li><li>second</li></ul><p><strong>Note</strong>: see <a href=\"https://leetcode.com/problems/combine-two-tables/\">problem</a>.</p>",
+      "exampleTestcases": "Person table:\n+----------+----------+",
+      "isPaidOnly": false
+    }
+  }
+}

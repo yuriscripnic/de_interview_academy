@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: Keep a deque with maxlen=window and a running sum, or sum the trailing slice
+    for each index.
+- level: 2
+  text: Emit None for indices before window - 1, then the window average.
+- level: 3
+  text: Round each average with round(avg, 6).
+- level: 4
+  text: Handle empty input, window > len values (all None), and validate window >=
+    1.

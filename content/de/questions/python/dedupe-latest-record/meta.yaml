@@ -1,0 +1,23 @@
+slug: dedupe-latest-record
+title: Deduplicate Keeping the Latest Record
+track: python
+topic: streams-and-files
+type: coding
+difficulty: beginner
+estimated_minutes: 12
+tags:
+- deduplication
+- dicts
+- change-data
+engine: python
+function_name: dedupe_latest
+parameters:
+- name: records
+  type: list[dict]
+- name: key
+  type: str
+- name: ts_field
+  type: str
+return_type: list[dict]
+time_complexity: O(n log k)
+space_complexity: O(k)

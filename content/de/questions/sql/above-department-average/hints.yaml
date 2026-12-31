@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: You need the average salary for each employee's own department before comparing.
+- level: 2
+  text: Compute department averages in a subquery or CTE grouped by department, then
+    join back to employees.
+- level: 3
+  text: Filter with salary > avg_salary (strict >) after the join, or use AVG() OVER
+    (PARTITION BY department) and filter outside.
+- level: 4
+  text: Order by department ASC, salary DESC, name ASC.

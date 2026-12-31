@@ -1,0 +1,14 @@
+slug: large-departments
+title: Large Departments
+track: sql
+topic: aggregation
+type: coding
+difficulty: beginner
+estimated_minutes: 8
+tags:
+- group-by
+- having
+- aggregation
+engine: sql
+time_complexity: O(n)
+space_complexity: O(k)

@@ -1,0 +1,14 @@
+slug: asyncio-deep-dive
+title: 'asyncio deep dive: `gather` vs `TaskGroup`, cancellation, locks'
+track: python
+topic: concurrency
+type: conceptual
+difficulty: advanced
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- concurrency
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-22

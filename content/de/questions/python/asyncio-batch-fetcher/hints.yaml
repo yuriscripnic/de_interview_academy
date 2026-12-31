@@ -1,0 +1,13 @@
+hints:
+- level: 1
+  text: Use asyncio.Semaphore(concurrency) inside each item task to bound in-flight
+    fetches.
+- level: 2
+  text: 'Wrap each fetch in a retry loop: on exception, if attempts remain await sleep(base_delay
+    * 2**attempt), else re-raise.'
+- level: 3
+  text: Use asyncio.TaskGroup with one task per item, writing results into a preallocated
+    list by index to preserve order.
+- level: 4
+  text: Inject the sleep callable for tests and validate concurrency >= 1, max_retries
+    >= 0, base_delay >= 0.

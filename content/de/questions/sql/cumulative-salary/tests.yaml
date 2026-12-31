@@ -1,0 +1,197 @@
+schema: 'CREATE TABLE payments (employee_id INTEGER, name VARCHAR, pay_date DATE,
+  monthly_salary INTEGER);
+
+  INSERT INTO payments VALUES
+
+  (1, ''Alice'', DATE ''2026-07-31'', 10000),
+
+  (1, ''Alice'', DATE ''2026-08-31'', 10000),
+
+  (1, ''Alice'', DATE ''2026-09-30'', 11000),
+
+  (1, ''Alice'', DATE ''2026-10-31'', 11000),
+
+  (2, ''Bob'', DATE ''2026-07-31'', 8000),
+
+  (2, ''Bob'', DATE ''2026-08-31'', 8000),
+
+  (2, ''Bob'', DATE ''2026-09-30'', 8000),
+
+  (3, ''Carol'', DATE ''2026-09-30'', 5000),
+
+  (3, ''Carol'', DATE ''2026-09-30'', 2000),
+
+  (3, ''Carol'', DATE ''2026-10-31'', 7000);'
+cases:
+- name: visible-sample
+  expected:
+  - - 1
+    - Alice
+    - '2026-07-31'
+    - 10000
+    - 10000
+  - - 1
+    - Alice
+    - '2026-08-31'
+    - 10000
+    - 20000
+  - - 1
+    - Alice
+    - '2026-09-30'
+    - 11000
+    - 31000
+  - - 1
+    - Alice
+    - '2026-10-31'
+    - 11000
+    - 42000
+  - - 2
+    - Bob
+    - '2026-07-31'
+    - 8000
+    - 8000
+  - - 2
+    - Bob
+    - '2026-08-31'
+    - 8000
+    - 16000
+  - - 2
+    - Bob
+    - '2026-09-30'
+    - 8000
+    - 24000
+  - - 3
+    - Carol
+    - '2026-09-30'
+    - 2000
+    - 2000
+  - - 3
+    - Carol
+    - '2026-09-30'
+    - 5000
+    - 7000
+  - - 3
+    - Carol
+    - '2026-10-31'
+    - 7000
+    - 14000
+  visible: true
+  order_matters: true
+- name: visible-single-employee
+  expected:
+  - - 1
+    - A
+    - '2026-01-01'
+    - 100
+    - 100
+  - - 1
+    - A
+    - '2026-02-01'
+    - 200
+    - 300
+  visible: true
+  order_matters: true
+  schema: CREATE TABLE payments (employee_id INTEGER, name VARCHAR, pay_date DATE,
+    monthly_salary INTEGER); INSERT INTO payments VALUES (1, 'A', DATE '2026-01-01',
+    100), (1, 'A', DATE '2026-02-01', 200);
+- name: hidden-same-date-ties
+  expected:
+  - - 1
+    - A
+    - '2026-01-01'
+    - 20
+    - 20
+  - - 1
+    - A
+    - '2026-01-01'
+    - 30
+    - 50
+  - - 1
+    - A
+    - '2026-01-01'
+    - 50
+    - 100
+  - - 1
+    - A
+    - '2026-02-01'
+    - 10
+    - 110
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE payments (employee_id INTEGER, name VARCHAR, pay_date DATE,
+    monthly_salary INTEGER); INSERT INTO payments VALUES (1, 'A', DATE '2026-01-01',
+    50), (1, 'A', DATE '2026-01-01', 20), (1, 'A', DATE '2026-01-01', 30), (1, 'A',
+    DATE '2026-02-01', 10);
+- name: hidden-interleaved-employees
+  expected:
+  - - 1
+    - A
+    - '2026-01-01'
+    - 30
+    - 30
+  - - 1
+    - A
+    - '2026-02-01'
+    - 40
+    - 70
+  - - 2
+    - B
+    - '2026-01-01'
+    - 70
+    - 70
+  - - 2
+    - B
+    - '2026-02-01'
+    - 80
+    - 150
+  - - 3
+    - C
+    - '2026-03-01'
+    - 100
+    - 100
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE payments (employee_id INTEGER, name VARCHAR, pay_date DATE,
+    monthly_salary INTEGER); INSERT INTO payments VALUES (2, 'B', DATE '2026-01-01',
+    70), (1, 'A', DATE '2026-01-01', 30), (2, 'B', DATE '2026-02-01', 80), (1, 'A',
+    DATE '2026-02-01', 40), (3, 'C', DATE '2026-03-01', 100);
+- name: hidden-single-row
+  expected:
+  - - 9
+    - Z
+    - '2026-05-05'
+    - 1234
+    - 1234
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE payments (employee_id INTEGER, name VARCHAR, pay_date DATE,
+    monthly_salary INTEGER); INSERT INTO payments VALUES (9, 'Z', DATE '2026-05-05',
+    1234);
+- name: hidden-empty-table
+  expected: []
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE payments (employee_id INTEGER, name VARCHAR, pay_date DATE,
+    monthly_salary INTEGER);
+- name: hidden-negative-adjustment
+  expected:
+  - - 1
+    - A
+    - '2026-01-01'
+    - 100
+    - 100
+  - - 1
+    - A
+    - '2026-02-01'
+    - -20
+    - 80
+  - - 1
+    - A
+    - '2026-03-01'
+    - 50
+    - 130
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE payments (employee_id INTEGER, name VARCHAR, pay_date DATE,
+    monthly_salary INTEGER); INSERT INTO payments VALUES (1, 'A', DATE '2026-01-01',
+    100), (1, 'A', DATE '2026-02-01', -20), (1, 'A', DATE '2026-03-01', 50);

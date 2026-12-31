@@ -1,0 +1,14 @@
+slug: paginated-api-generator
+title: Paginated API Generator
+track: python
+topic: streams-and-files
+type: coding
+difficulty: beginner
+estimated_minutes: 12
+tags:
+- generators
+- pagination
+- apis
+engine: python
+time_complexity: O(items)
+space_complexity: O(page size)

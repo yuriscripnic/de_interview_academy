@@ -1,0 +1,164 @@
+cases:
+- name: visible-basic
+  args:
+  - - id: 1
+      key: a
+      ts: 10
+    - id: 2
+      key: a
+      ts: 20
+  - - key: a
+      ts: 5
+      value: v5
+    - key: a
+      ts: 15
+      value: v15
+  - 10
+  expected:
+  - id: 1
+    key: a
+    ts: 10
+    matched_ts: 5
+    value: v5
+  - id: 2
+    key: a
+    ts: 20
+    matched_ts: 15
+    value: v15
+  visible: true
+- name: visible-no-match
+  args:
+  - - id: 1
+      key: a
+      ts: 1
+  - - key: a
+      ts: 5
+      value: future
+  - 10
+  expected:
+  - id: 1
+    key: a
+    ts: 1
+    matched_ts: null
+    value: null
+  visible: true
+- name: visible-empty
+  args:
+  - []
+  - []
+  - 5
+  expected: []
+  visible: true
+- name: hidden-boundary-inclusive
+  args:
+  - - id: 1
+      key: a
+      ts: 20
+  - - key: a
+      ts: 10
+      value: v
+  - 10
+  expected:
+  - id: 1
+    key: a
+    ts: 20
+    matched_ts: 10
+    value: v
+  visible: false
+- name: hidden-outside-tolerance
+  args:
+  - - id: 1
+      key: a
+      ts: 20
+  - - key: a
+      ts: 9
+      value: v
+  - 10
+  expected:
+  - id: 1
+    key: a
+    ts: 20
+    matched_ts: null
+    value: null
+  visible: false
+- name: hidden-same-ts-tie-later-wins
+  args:
+  - - id: 1
+      key: a
+      ts: 20
+  - - key: a
+      ts: 12
+      value: first
+    - key: a
+      ts: 12
+      value: second
+  - 10
+  expected:
+  - id: 1
+    key: a
+    ts: 20
+    matched_ts: 12
+    value: second
+  visible: false
+- name: hidden-multiple-keys
+  args:
+  - - id: 1
+      key: b
+      ts: 5
+    - id: 2
+      key: a
+      ts: 5
+    - id: 3
+      key: b
+      ts: 8
+  - - key: a
+      ts: 1
+      value: a1
+    - key: b
+      ts: 2
+      value: b2
+    - key: b
+      ts: 6
+      value: b6
+  - 3
+  expected:
+  - id: 1
+    key: b
+    ts: 5
+    matched_ts: 2
+    value: b2
+  - id: 2
+    key: a
+    ts: 5
+    matched_ts: null
+    value: null
+  - id: 3
+    key: b
+    ts: 8
+    matched_ts: 6
+    value: b6
+  visible: false
+- name: hidden-no-earlier-right
+  args:
+  - - id: 1
+      key: a
+      ts: 10
+    - id: 2
+      key: a
+      ts: 30
+  - - key: a
+      ts: 20
+      value: late
+  - 100
+  expected:
+  - id: 1
+    key: a
+    ts: 10
+    matched_ts: null
+    value: null
+  - id: 2
+    key: a
+    ts: 30
+    matched_ts: 20
+    value: late
+  visible: false

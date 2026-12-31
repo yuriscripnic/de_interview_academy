@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Store hits in a deque and track the window length.
+- level: 2
+  text: hit() just appends the timestamp to the deque (O(1)).
+- level: 3
+  text: In count(), evict from the left while the oldest hit <= timestamp - window_seconds.
+- level: 4
+  text: Return len(deque); eviction is amortized O(1) per hit.

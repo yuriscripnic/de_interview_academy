@@ -1,0 +1,13 @@
+hints:
+- level: 1
+  text: repartition(5, 'key') shuffles and hash-partitions rows so each key is in
+    one partition.
+- level: 2
+  text: coalesce(2) merges the 5 partitions into 2 without a shuffle, keeping same-key
+    rows together.
+- level: 3
+  text: Tag each row with spark_partition_id() after both calls, then count distinct
+    partition ids per key.
+- level: 4
+  text: Every key should have partition_count == 1; aggregate distributed, not by
+    collecting to the driver.

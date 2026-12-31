@@ -1,0 +1,19 @@
+slug: merge-intervals-per-key
+title: Merge Overlapping Intervals per Key
+track: python
+topic: pipelines-and-design
+type: coding
+difficulty: intermediate
+estimated_minutes: 15
+tags:
+- intervals
+- sorting
+- grouping
+engine: python
+function_name: merge_intervals
+parameters:
+- name: spans
+  type: list[list]
+return_type: list[list]
+time_complexity: O(n log n)
+space_complexity: O(n)

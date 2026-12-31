@@ -1,0 +1,25 @@
+slug: sql
+title: SQL
+order: 2
+description: 'Analytical SQL on DuckDB: filtering, aggregation, joins, deduplication,
+  and window functions.'
+topics:
+- slug: filtering
+  title: Filtering
+  description: Predicates, NULL handling, and conditional filtering.
+- slug: aggregation
+  title: Aggregation
+  description: Grouping, aggregates, and having clauses.
+- slug: window-functions
+  title: Window Functions
+  description: Ranking, running totals, and per-group windows.
+- slug: deduplication
+  title: Deduplication
+  description: Deduplicating rows without DISTINCT shortcuts.
+- slug: joins
+  title: Joins
+  description: Inner, outer, self, and correlated joins.
+notes:
+- State whether row order matters and add ORDER BY only when needed.
+- Call out NULL semantics explicitly in joins and comparisons.
+- Window functions usually beat self-joins for per-group rankings.

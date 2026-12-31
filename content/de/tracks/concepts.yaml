@@ -1,0 +1,22 @@
+slug: concepts
+title: Concepts
+order: 4
+description: Cross-cutting data platform topics and Databricks certification practice
+  questions.
+topics:
+- slug: delivery-semantics
+  title: Delivery Semantics
+  description: At-least-once vs exactly-once, idempotency, and retries.
+- slug: data-modeling
+  title: Data Modeling
+  description: Warehouse schemas, CDC, and table design.
+- slug: platform
+  title: Platform
+  description: Lakehouse architecture, orchestration, and governance.
+- slug: databricks-cert
+  title: Databricks Certification
+  description: Community-recalled certification practice questions.
+notes:
+- Explain trade-offs with concrete examples from pipelines you have built.
+- Connect delivery semantics back to idempotent writes and checkpointing.
+- Use the quiz banks to revisit certification topics.

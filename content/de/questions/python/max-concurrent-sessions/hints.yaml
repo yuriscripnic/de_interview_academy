@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: Turn each interval into a +1 start event and a -1 end event, ignoring empty
+    intervals where start >= end.
+- level: 2
+  text: Sort events by (time, delta) so end events (-1) come before start events (+1)
+    at equal times.
+- level: 3
+  text: Accumulate the running sum of deltas and track the maximum prefix sum.
+- level: 4
+  text: Return the peak count (0 for empty input).

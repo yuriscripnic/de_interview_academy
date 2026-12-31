@@ -1,0 +1,41 @@
+cases:
+- name: visible-empty
+  args:
+  - ''
+  expected: ''
+  visible: true
+- name: visible-hello
+  args:
+  - hello
+  expected: olleh
+  visible: true
+- name: visible-palindrome
+  args:
+  - racecar
+  expected: racecar
+  visible: true
+- name: hidden-single
+  args:
+  - a
+  expected: a
+  visible: false
+- name: hidden-spaces
+  args:
+  - Python 3.14
+  expected: 41.3 nohtyP
+  visible: false
+- name: hidden-two
+  args:
+  - ab
+  expected: ba
+  visible: false
+- name: hidden-repeated
+  args:
+  - aabbaa
+  expected: aabbaa
+  visible: false
+- name: hidden-unicode
+  args:
+  - é😀
+  expected: 😀é
+  visible: false

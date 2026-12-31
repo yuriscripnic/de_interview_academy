@@ -1,0 +1,12 @@
+{
+  "data": {
+    "question": {
+      "questionId": "999",
+      "title": "Premium Problem",
+      "titleSlug": "premium-problem",
+      "content": "<p>Hidden premium content</p>",
+      "exampleTestcases": null,
+      "isPaidOnly": true
+    }
+  }
+}

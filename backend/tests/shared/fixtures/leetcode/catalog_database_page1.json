@@ -1,0 +1,19 @@
+{
+  "data": {
+    "problemsetQuestionList": {
+      "total": 2,
+      "questions": [
+        {
+          "acRate": 76.4,
+          "difficulty": "Easy",
+          "frontendQuestionId": "175",
+          "paidOnly": false,
+          "title": "Combine Two Tables",
+          "titleSlug": "combine-two-tables",
+          "topicTags": [{"name": "Database", "slug": "database"}],
+          "status": "ac"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+hints:
+- level: 1
+  text: Lowercase each line, then extract tokens with the regex [a-z0-9]+.
+- level: 2
+  text: Accumulate counts in a dict across all lines (one pass).
+- level: 3
+  text: Skip empty lines naturally because they yield no tokens.
+- level: 4
+  text: Return the dict; keep memory bounded by the number of distinct tokens, not
+    total tokens.

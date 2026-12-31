@@ -1,0 +1,10 @@
+hints:
+- level: 1
+  text: Compute position = q * (n - 1) on the already sorted list.
+- level: 2
+  text: Take lower = floor(position) and upper = ceil(position), then interpolate
+    with the fractional part.
+- level: 3
+  text: For n == 1 return the single value; round the float result to 6 decimals.
+- level: 4
+  text: Guard q in [0, 1] and non-empty input with ValueError.

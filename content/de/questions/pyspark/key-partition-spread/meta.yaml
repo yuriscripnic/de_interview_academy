@@ -1,0 +1,19 @@
+slug: key-partition-spread
+title: Key Partition Spread
+track: pyspark
+topic: partitioning-and-performance
+type: coding
+difficulty: intermediate
+estimated_minutes: 15
+tags:
+- partitioning
+- repartition
+- spark-partition-id
+engine: pyspark
+function_name: key_partition_spread
+parameters:
+- name: events
+  type: DataFrame
+return_type: DataFrame
+time_complexity: O(n) shuffle + aggregation
+space_complexity: O(distinct keys)

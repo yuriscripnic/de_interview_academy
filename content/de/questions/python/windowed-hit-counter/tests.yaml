@@ -1,0 +1,179 @@
+operations:
+- name: visible-basic
+  ops:
+  - - HitCounter
+    - 3
+  - - hit
+    - 1
+  - - hit
+    - 1
+  - - hit
+    - 2
+  - - count
+    - 2
+  - - count
+    - 3
+  - - count
+    - 4
+  - - count
+    - 5
+  expected:
+  - null
+  - null
+  - null
+  - null
+  - 3
+  - 3
+  - 1
+  - 0
+  visible: true
+- name: visible-window-one
+  ops:
+  - - HitCounter
+    - 1
+  - - hit
+    - 1
+  - - count
+    - 1
+  - - count
+    - 2
+  - - hit
+    - 2
+  - - count
+    - 2
+  - - hit
+    - 3
+  - - count
+    - 3
+  expected:
+  - null
+  - null
+  - 1
+  - 0
+  - null
+  - 1
+  - null
+  - 1
+  visible: true
+- name: hidden-no-hits
+  ops:
+  - - HitCounter
+    - 5
+  - - count
+    - 10
+  - - count
+    - 0
+  expected:
+  - null
+  - 0
+  - 0
+  visible: false
+- name: hidden-exact-eviction-boundary
+  ops:
+  - - HitCounter
+    - 2
+  - - hit
+    - 0
+  - - hit
+    - 1
+  - - hit
+    - 2
+  - - count
+    - 2
+  - - count
+    - 3
+  - - count
+    - 4
+  expected:
+  - null
+  - null
+  - null
+  - null
+  - 2
+  - 1
+  - 0
+  visible: false
+- name: hidden-many-same-timestamp
+  ops:
+  - - HitCounter
+    - 4
+  - - hit
+    - 5
+  - - hit
+    - 5
+  - - hit
+    - 5
+  - - hit
+    - 5
+  - - count
+    - 5
+  - - count
+    - 8
+  - - count
+    - 9
+  expected:
+  - null
+  - null
+  - null
+  - null
+  - null
+  - 4
+  - 4
+  - 0
+  visible: false
+- name: hidden-sparse-window
+  ops:
+  - - HitCounter
+    - 10
+  - - hit
+    - 0
+  - - hit
+    - 9
+  - - hit
+    - 10
+  - - count
+    - 10
+  - - hit
+    - 11
+  - - count
+    - 11
+  - - count
+    - 20
+  - - count
+    - 21
+  expected:
+  - null
+  - null
+  - null
+  - null
+  - 2
+  - null
+  - 3
+  - 1
+  - 0
+  visible: false
+- name: hidden-large-window
+  ops:
+  - - HitCounter
+    - 100
+  - - hit
+    - 1
+  - - hit
+    - 50
+  - - hit
+    - 100
+  - - count
+    - 100
+  - - count
+    - 101
+  - - count
+    - 151
+  expected:
+  - null
+  - null
+  - null
+  - null
+  - 3
+  - 2
+  - 1
+  visible: false

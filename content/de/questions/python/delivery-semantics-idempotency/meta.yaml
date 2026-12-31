@@ -1,0 +1,14 @@
+slug: delivery-semantics-idempotency
+title: At-least-once vs exactly-once delivery and idempotent writes
+track: python
+topic: pipelines-and-design
+type: conceptual
+difficulty: intermediate
+estimated_minutes: 10
+tags:
+- conceptual
+- delivery-semantics
+- idempotency
+source:
+  name: study_DE_interviews
+  ref: python/python-questions.md#25

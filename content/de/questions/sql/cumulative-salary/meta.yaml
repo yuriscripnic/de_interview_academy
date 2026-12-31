@@ -1,0 +1,14 @@
+slug: cumulative-salary
+title: Cumulative Salary
+track: sql
+topic: window-functions
+type: coding
+difficulty: intermediate
+estimated_minutes: 18
+tags:
+- window-functions
+- window-frame
+- running-total
+engine: sql
+time_complexity: O(n log n)
+space_complexity: O(n)

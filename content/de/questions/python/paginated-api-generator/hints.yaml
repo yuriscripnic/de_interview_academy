@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Start with page = 1 and loop calling fetch_page(page).
+- level: 2
+  text: If the returned list is empty, return to stop iterating.
+- level: 3
+  text: Yield each item from the page (yield from items) and increment page.
+- level: 4
+  text: Keep the generator lazy by not prefetching pages ahead of the consumer.

@@ -1,0 +1,32 @@
+slug: python
+title: Python
+order: 1
+description: 'Data-heavy Python: core semantics, data structures, streams, concurrency,
+  pipelines, and lineage graphs.'
+topics:
+- slug: core-python
+  title: Core Python
+  description: Strings, loops, built-ins, and idiomatic Python.
+- slug: data-structures
+  title: Data Structures
+  description: Hashing, recursion, caches, and list processing.
+- slug: data-lineage
+  title: Data Lineage
+  description: Warehouse DAGs, impact analysis, and shortest dependency paths.
+- slug: streams-and-files
+  title: Streams & Files
+  description: Generators, chunking, and bounded-memory file processing.
+- slug: concurrency
+  title: Concurrency
+  description: Threads, queues, asyncio, rate limiting, and connection pools.
+- slug: pipelines-and-design
+  title: Pipelines & Design
+  description: Retries, batching, pagination, delivery semantics, and pipeline design
+    trade-offs.
+- slug: python-semantics
+  title: Python Semantics
+  description: Language mechanics and production judgment.
+notes:
+- Say the complexity and the important edge cases before writing code.
+- Prefer generators and single-pass algorithms for large inputs.
+- Explain when you would reach for stdlib tools like collections and heapq.

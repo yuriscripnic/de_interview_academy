@@ -1,0 +1,14 @@
+slug: gil-threading-multiprocessing-asyncio
+title: Explain the GIL and when to use threading vs multiprocessing vs asyncio
+track: python
+topic: concurrency
+type: conceptual
+difficulty: beginner
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- concurrency
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-5

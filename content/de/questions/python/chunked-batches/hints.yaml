@@ -1,0 +1,10 @@
+hints:
+- level: 1
+  text: Keep a current batch list and iterate over the source one item at a time.
+- level: 2
+  text: Append each item; when len(batch) == size, yield the batch and start a new
+    list.
+- level: 3
+  text: After the loop, yield the leftover batch only if it is non-empty.
+- level: 4
+  text: Validate size >= 1 and avoid list(iterable) so the source stays lazy.

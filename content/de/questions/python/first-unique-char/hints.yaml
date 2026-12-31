@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Count how many times every character occurs before deciding anything.
+- level: 2
+  text: A single pass can be fooled when an early character repeats later.
+- level: 3
+  text: After counting, scan the string a second time in original order.
+- level: 4
+  text: Return the first character whose count is 1, or None if none qualifies.

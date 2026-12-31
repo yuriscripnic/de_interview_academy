@@ -1,0 +1,12 @@
+hints:
+- level: 1
+  text: You need O(1) lookup and O(1) recency updates — use a hash map plus a doubly
+    linked list.
+- level: 2
+  text: Keep most recently used nodes near the head and least recently used near the
+    tail.
+- level: 3
+  text: Sentinel head and tail nodes eliminate most empty/single-node special cases.
+- level: 4
+  text: On put of a new key when full, evict tail.prev; on get, move the accessed
+    node to the front.

@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Open each file and expose a lazy iterator that strips newline from each line.
+- level: 2
+  text: Use heapq.merge over the per-file iterators so only k current lines are buffered.
+- level: 3
+  text: Yield each merged line and close all file handles in a finally block.
+- level: 4
+  text: Handle empty files/empty paths naturally; do not read whole files into lists.

@@ -1,0 +1,14 @@
+slug: producer-consumer-queue
+title: Producer-Consumer Queue Pipeline
+track: python
+topic: concurrency
+type: coding
+difficulty: intermediate
+estimated_minutes: 20
+tags:
+- threading
+- queue
+- backpressure
+engine: python
+time_complexity: O(n)
+space_complexity: O(queue)

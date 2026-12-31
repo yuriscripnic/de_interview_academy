@@ -1,0 +1,15 @@
+slug: sql-table-name-regex
+title: Extracting table names from SQL with regex
+track: python
+topic: pipelines-and-design
+type: conceptual
+difficulty: intermediate
+estimated_minutes: 8
+tags:
+- conceptual
+- regex
+- sql
+- parsing
+source:
+  name: study_DE_interviews
+  ref: python/python-questions.md#32

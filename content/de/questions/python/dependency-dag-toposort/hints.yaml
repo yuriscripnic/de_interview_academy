@@ -1,0 +1,12 @@
+hints:
+- level: 1
+  text: Build adjacency sets and in-degree counts from edges; reject unknown nodes.
+- level: 2
+  text: Seed a min-heap with all nodes of in-degree zero so the smallest lexicographic
+    choice comes first.
+- level: 3
+  text: Pop a node, append it to order, decrement its neighbors' in-degrees, and push
+    neighbors that reach zero.
+- level: 4
+  text: If the final order length is less than len(nodes), return None for a cycle;
+    ignore duplicate edges.

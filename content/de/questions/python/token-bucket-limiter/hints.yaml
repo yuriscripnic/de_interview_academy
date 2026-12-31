@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: Store tokens, last timestamp, capacity, refill_rate, and the clock callable.
+- level: 2
+  text: On allow(), compute elapsed since last time, add elapsed*refill_rate tokens
+    capped at capacity, and update last time.
+- level: 3
+  text: Consume one token and return True if available, otherwise return False.
+- level: 4
+  text: Use max(0, elapsed) for clock jumps and guard state with a Lock; validate
+    positive parameters.

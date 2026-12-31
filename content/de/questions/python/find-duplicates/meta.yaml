@@ -1,0 +1,19 @@
+slug: find-duplicates
+title: Find Duplicates
+track: python
+topic: data-structures
+type: coding
+difficulty: beginner
+estimated_minutes: 10
+tags:
+- lists
+- hashing
+- streaming
+engine: python
+function_name: find_duplicates
+parameters:
+- name: items
+  type: list
+return_type: list
+time_complexity: O(n)
+space_complexity: O(k)

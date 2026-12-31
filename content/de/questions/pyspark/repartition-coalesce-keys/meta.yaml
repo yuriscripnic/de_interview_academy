@@ -1,0 +1,19 @@
+slug: repartition-coalesce-keys
+title: Repartition Then Coalesce Keys
+track: pyspark
+topic: partitioning-and-performance
+type: coding
+difficulty: intermediate
+estimated_minutes: 15
+tags:
+- repartition
+- coalesce
+- partitioning
+engine: pyspark
+function_name: key_partition_report
+parameters:
+- name: events
+  type: DataFrame
+return_type: DataFrame
+time_complexity: O(n) shuffle + narrow merge
+space_complexity: O(distinct keys)

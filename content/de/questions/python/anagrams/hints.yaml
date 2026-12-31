@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: If the strings have different lengths, return False immediately.
+- level: 2
+  text: Compare character counts instead of sorting.
+- level: 3
+  text: Build a frequency dict from the first string, then decrement while scanning
+    the second.
+- level: 4
+  text: Reject a character missing from the dict or whose count would become negative;
+    otherwise return True.

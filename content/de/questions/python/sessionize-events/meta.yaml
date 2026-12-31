@@ -1,0 +1,21 @@
+slug: sessionize-events
+title: Sessionize Events by Inactivity Gap
+track: python
+topic: streams-and-files
+type: coding
+difficulty: intermediate
+estimated_minutes: 20
+tags:
+- sessionization
+- time-series
+- sorting
+engine: python
+function_name: sessionize
+parameters:
+- name: events
+  type: list[list]
+- name: gap_seconds
+  type: int
+return_type: list[list]
+time_complexity: O(n log n)
+space_complexity: O(n)

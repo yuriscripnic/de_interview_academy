@@ -1,0 +1,13 @@
+hints:
+- level: 1
+  text: Filter to completed orders first; that filtered result is reused twice, once
+    for count and once for sum.
+- level: 2
+  text: Call cache() on the filtered DataFrame and unpersist() after the final result
+    is built.
+- level: 3
+  text: 'Aggregate completed orders by customer_id: one branch counts rows, another
+    sums amount, then join on customer_id.'
+- level: 4
+  text: cache()/persist() are lazy — materialized on the first action; only cache
+    data used more than once.

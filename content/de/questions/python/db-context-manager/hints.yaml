@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Use contextlib.contextmanager with a generator that yields the connection.
+- level: 2
+  text: Put yield inside try/except/else/finally so every exit path is covered.
+- level: 3
+  text: Commit on clean exit, rollback on exception, and re-raise the exception.
+- level: 4
+  text: Always close the connection in finally, even when an error occurs.

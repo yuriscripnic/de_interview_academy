@@ -1,0 +1,15 @@
+slug: asyncio-batch-fetcher
+title: Concurrent Batch Fetcher with asyncio
+track: python
+topic: concurrency
+type: coding
+difficulty: advanced
+estimated_minutes: 25
+tags:
+- asyncio
+- semaphore
+- retries
+- taskgroup
+engine: python
+time_complexity: O(items)
+space_complexity: O(concurrency)

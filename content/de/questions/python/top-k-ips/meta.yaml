@@ -1,0 +1,21 @@
+slug: top-k-ips
+title: Top K IPs in an Access Log
+track: python
+topic: streams-and-files
+type: coding
+difficulty: beginner
+estimated_minutes: 12
+tags:
+- counting
+- heaps
+- streaming
+engine: python
+function_name: top_k_ips
+parameters:
+- name: lines
+  type: list[str]
+- name: k
+  type: int
+return_type: list[list]
+time_complexity: O(n + v log v)
+space_complexity: O(v)

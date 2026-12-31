@@ -1,0 +1,14 @@
+slug: memory-management-gc
+title: 'Memory management: refcounting, cycle GC, weakrefs'
+track: python
+topic: python-semantics
+type: conceptual
+difficulty: advanced
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- python-semantics
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-19

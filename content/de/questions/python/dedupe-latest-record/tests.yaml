@@ -1,0 +1,119 @@
+cases:
+- name: visible-latest-wins
+  args:
+  - - id: a
+      ts: '2026-01-01'
+      v: 1
+    - id: a
+      ts: '2026-01-02'
+      v: 2
+    - id: b
+      ts: '2026-01-01'
+      v: 3
+  - id
+  - ts
+  expected:
+  - id: a
+    ts: '2026-01-02'
+    v: 2
+  - id: b
+    ts: '2026-01-01'
+    v: 3
+  visible: true
+- name: visible-tie-later-wins
+  args:
+  - - id: a
+      ts: '2026-01-01'
+      v: 1
+    - id: a
+      ts: '2026-01-01'
+      v: 2
+  - id
+  - ts
+  expected:
+  - id: a
+    ts: '2026-01-01'
+    v: 2
+  visible: true
+- name: visible-empty
+  args:
+  - []
+  - id
+  - ts
+  expected: []
+  visible: true
+- name: hidden-unsorted
+  args:
+  - - id: b
+      ts: '2026-03-01'
+      v: 1
+    - id: a
+      ts: '2026-02-01'
+      v: 2
+    - id: b
+      ts: '2026-01-01'
+      v: 3
+    - id: a
+      ts: '2026-05-01'
+      v: 4
+  - id
+  - ts
+  expected:
+  - id: a
+    ts: '2026-05-01'
+    v: 4
+  - id: b
+    ts: '2026-03-01'
+    v: 1
+  visible: false
+- name: hidden-numeric-keys
+  args:
+  - - k: 10
+      ts: 5
+      v: x
+    - k: 2
+      ts: 9
+      v: y
+    - k: 10
+      ts: 4
+      v: z
+  - k
+  - ts
+  expected:
+  - k: 2
+    ts: 9
+    v: y
+  - k: 10
+    ts: 5
+    v: x
+  visible: false
+- name: hidden-all-same-key
+  args:
+  - - id: x
+      ts: '2026-01-01'
+      v: 0
+  - id
+  - ts
+  expected:
+  - id: x
+    ts: '2026-01-01'
+    v: 0
+  visible: false
+- name: hidden-ties-repeat
+  args:
+  - - id: x
+      ts: t1
+      v: 1
+    - id: x
+      ts: t1
+      v: 2
+    - id: x
+      ts: t1
+      v: 3
+  - id
+  - ts
+  expected:
+  - id: x
+    ts: t1
+    v: 3
+  visible: false

@@ -1,0 +1,13 @@
+hints:
+- level: 1
+  text: Group right rows by key and walk left rows in order, keeping a pointer per
+    key that only moves forward.
+- level: 2
+  text: Advance the pointer while right[pointer+1].ts <= left.ts so equal timestamps
+    pick the later right row.
+- level: 3
+  text: Match only if a pointer exists and left.ts - right.ts <= tolerance_seconds;
+    otherwise matched_ts/value are None.
+- level: 4
+  text: Copy each left record and add matched_ts and value fields; preserve left input
+    order.

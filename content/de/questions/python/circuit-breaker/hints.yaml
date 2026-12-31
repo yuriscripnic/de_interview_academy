@@ -1,0 +1,13 @@
+hints:
+- level: 1
+  text: Track state ('closed'/'open'/'half_open'), failure_count, and opened_at timestamp
+    using the injected clock.
+- level: 2
+  text: In closed, reset failure_count on success and increment on exception; open
+    the circuit at the threshold and re-raise.
+- level: 3
+  text: In open, raise CircuitOpenError while clock() - opened_at < recovery_timeout;
+    otherwise switch to half_open for a probe.
+- level: 4
+  text: On half_open probe success close and reset; on probe failure reopen and reset
+    opened_at to the current clock time.

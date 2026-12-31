@@ -1,0 +1,18 @@
+slug: reverse-string
+title: Reverse a String
+track: python
+topic: core-python
+type: coding
+difficulty: beginner
+estimated_minutes: 8
+tags:
+- strings
+- loops
+engine: python
+function_name: reverse_string
+parameters:
+- name: s
+  type: str
+return_type: str
+time_complexity: O(n)
+space_complexity: O(n)

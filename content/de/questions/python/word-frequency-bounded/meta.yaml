@@ -1,0 +1,19 @@
+slug: word-frequency-bounded
+title: Bounded Word Frequency Count
+track: python
+topic: streams-and-files
+type: coding
+difficulty: beginner
+estimated_minutes: 12
+tags:
+- counting
+- regex
+- streaming
+engine: python
+function_name: word_counts
+parameters:
+- name: lines
+  type: list[str]
+return_type: dict[str, int]
+time_complexity: O(total characters)
+space_complexity: O(vocabulary)

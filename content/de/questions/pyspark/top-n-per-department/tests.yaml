@@ -1,0 +1,227 @@
+tables:
+  employees:
+    schema:
+    - - dept
+      - STRING
+    - - name
+      - STRING
+    - - salary
+      - INT
+    rows:
+    - - Eng
+      - Alice
+      - 120000
+    - - Eng
+      - Bob
+      - 110000
+    - - Eng
+      - Carol
+      - 110000
+    - - Eng
+      - Dave
+      - 95000
+    - - Eng
+      - Eve
+      - 90000
+    - - Sales
+      - Frank
+      - 80000
+    - - Sales
+      - Grace
+      - 75000
+    - - HR
+      - Judy
+      - 65000
+  employees_alt:
+    schema:
+    - - dept
+      - STRING
+    - - name
+      - STRING
+    - - salary
+      - INT
+    rows:
+    - - A
+      - Zed
+      - 100
+    - - A
+      - Mia
+      - 90
+    - - A
+      - Abe
+      - 90
+    - - A
+      - Amy
+      - 90
+    - - A
+      - Bob
+      - 80
+  employees_alt_5:
+    schema:
+    - - dept
+      - STRING
+    - - name
+      - STRING
+    - - salary
+      - INT
+    rows: []
+  employees_alt_6:
+    schema:
+    - - dept
+      - STRING
+    - - name
+      - STRING
+    - - salary
+      - INT
+    rows:
+    - - X
+      - B
+      - 50
+    - - X
+      - A
+      - 50
+    - - X
+      - C
+      - 40
+    - - Y
+      - D
+      - 70
+    - - Y
+      - E
+      - 70
+    - - Y
+      - F
+      - 60
+    - - Y
+      - G
+      - 60
+cases:
+- name: visible-top-two
+  call:
+    employees:
+      table: employees
+    n:
+      value: 2
+  expected:
+  - - Eng
+    - Alice
+    - 120000
+  - - Eng
+    - Bob
+    - 110000
+  - - HR
+    - Judy
+    - 65000
+  - - Sales
+    - Frank
+    - 80000
+  - - Sales
+    - Grace
+    - 75000
+  visible: true
+  order_matters: false
+- name: visible-ties-name-break
+  call:
+    employees:
+      table: employees_alt
+    n:
+      value: 2
+  expected:
+  - - A
+    - Zed
+    - 100
+  - - A
+    - Abe
+    - 90
+  visible: true
+  order_matters: false
+- name: hidden-top-one
+  call:
+    employees:
+      table: employees
+    n:
+      value: 1
+  expected:
+  - - Eng
+    - Alice
+    - 120000
+  - - HR
+    - Judy
+    - 65000
+  - - Sales
+    - Frank
+    - 80000
+  visible: false
+  order_matters: false
+- name: hidden-n-larger-than-groups
+  call:
+    employees:
+      table: employees
+    n:
+      value: 10
+  expected:
+  - - Eng
+    - Alice
+    - 120000
+  - - Eng
+    - Bob
+    - 110000
+  - - Eng
+    - Carol
+    - 110000
+  - - Eng
+    - Dave
+    - 95000
+  - - Eng
+    - Eve
+    - 90000
+  - - HR
+    - Judy
+    - 65000
+  - - Sales
+    - Frank
+    - 80000
+  - - Sales
+    - Grace
+    - 75000
+  visible: false
+  order_matters: false
+- name: hidden-n-zero
+  call:
+    employees:
+      table: employees
+    n:
+      value: 0
+  expected: []
+  visible: false
+  order_matters: false
+- name: hidden-empty
+  call:
+    employees:
+      table: employees_alt_5
+    n:
+      value: 2
+  expected: []
+  visible: false
+  order_matters: false
+- name: hidden-multi-groups-tie
+  call:
+    employees:
+      table: employees_alt_6
+    n:
+      value: 2
+  expected:
+  - - X
+    - A
+    - 50
+  - - X
+    - B
+    - 50
+  - - Y
+    - D
+    - 70
+  - - Y
+    - E
+    - 70
+  visible: false
+  order_matters: false

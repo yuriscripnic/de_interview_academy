@@ -1,0 +1,14 @@
+slug: unpickling-vs-json
+title: Explain why unpickling is unsafe and when to use JSON instead
+track: python
+topic: python-semantics
+type: conceptual
+difficulty: beginner
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- python-semantics
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-6

@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Use a Window partitioned by dept and ordered by salary descending, name ascending.
+- level: 2
+  text: Add a row_number() rank column over that window with withColumn.
+- level: 3
+  text: Filter to rn <= n, then select dept, name, salary.
+- level: 4
+  text: Do not collect to the driver; window functions run distributed on the DataFrame.

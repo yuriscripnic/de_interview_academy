@@ -1,0 +1,21 @@
+slug: moving-average-stream
+title: Moving Average over a Stream
+track: python
+topic: streams-and-files
+type: coding
+difficulty: beginner
+estimated_minutes: 12
+tags:
+- sliding-window
+- deque
+- streaming
+engine: python
+function_name: moving_average
+parameters:
+- name: values
+  type: list[float]
+- name: window
+  type: int
+return_type: list[float | None]
+time_complexity: O(n)
+space_complexity: O(window)

@@ -1,0 +1,176 @@
+tables:
+  sales:
+    schema:
+    - - category
+      - STRING
+    - - amount
+      - INT
+    - - status
+      - STRING
+    rows:
+    - - books
+      - 10
+      - completed
+    - - books
+      - 15
+      - completed
+    - - toys
+      - 20
+      - completed
+    - - toys
+      - 5
+      - pending
+    - - games
+      - 30
+      - completed
+    - - books
+      - 99
+      - cancelled
+  sales_alt:
+    schema:
+    - - category
+      - STRING
+    - - amount
+      - INT
+    - - status
+      - STRING
+    rows:
+    - - a
+      - 5
+      - completed
+    - - a
+      - 7
+      - completed
+    - - a
+      - 100
+      - pending
+  sales_alt_2:
+    schema:
+    - - category
+      - STRING
+    - - amount
+      - INT
+    - - status
+      - STRING
+    rows:
+    - - x
+      - 10
+      - completed
+    - - x
+      - 5
+      - cancelled
+    - - y
+      - 1
+      - pending
+    - - y
+      - 2
+      - completed
+    - - z
+      - 0
+      - completed
+  sales_alt_3:
+    schema:
+    - - category
+      - STRING
+    - - amount
+      - INT
+    - - status
+      - STRING
+    rows:
+    - - x
+      - 1
+      - pending
+    - - y
+      - 2
+      - cancelled
+  sales_alt_4:
+    schema:
+    - - category
+      - STRING
+    - - amount
+      - INT
+    - - status
+      - STRING
+    rows: []
+  sales_alt_5:
+    schema:
+    - - category
+      - STRING
+    - - amount
+      - INT
+    - - status
+      - STRING
+    rows:
+    - - big
+      - 1000000
+      - completed
+    - - big
+      - 250000
+      - completed
+    - - zero
+      - 0
+      - completed
+    - - zero
+      - 0
+      - completed
+cases:
+- name: visible-sample
+  call:
+    sales:
+      table: sales
+  expected:
+  - - books
+    - 25
+  - - toys
+    - 20
+  - - games
+    - 30
+  visible: true
+  order_matters: false
+- name: visible-single-category
+  call:
+    sales:
+      table: sales_alt
+  expected:
+  - - a
+    - 12
+  visible: true
+  order_matters: false
+- name: hidden-all-statuses
+  call:
+    sales:
+      table: sales_alt_2
+  expected:
+  - - x
+    - 10
+  - - z
+    - 0
+  - - y
+    - 2
+  visible: false
+  order_matters: false
+- name: hidden-none-completed
+  call:
+    sales:
+      table: sales_alt_3
+  expected: []
+  visible: false
+  order_matters: false
+- name: hidden-empty
+  call:
+    sales:
+      table: sales_alt_4
+  expected: []
+  visible: false
+  order_matters: false
+- name: hidden-zero-and-large
+  call:
+    sales:
+      table: sales_alt_5
+  expected:
+  - - big
+    - 1250000
+  - - zero
+    - 0
+  visible: false
+  order_matters: false

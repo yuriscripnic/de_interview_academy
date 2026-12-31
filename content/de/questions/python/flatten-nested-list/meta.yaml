@@ -1,0 +1,19 @@
+slug: flatten-nested-list
+title: Flatten a Nested List
+track: python
+topic: data-structures
+type: coding
+difficulty: intermediate
+estimated_minutes: 12
+tags:
+- recursion
+- lists
+- stacks
+engine: python
+function_name: flatten
+parameters:
+- name: nested
+  type: list
+return_type: list
+time_complexity: O(n)
+space_complexity: O(d)

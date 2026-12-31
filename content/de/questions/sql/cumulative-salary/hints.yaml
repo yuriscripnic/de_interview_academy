@@ -1,0 +1,12 @@
+hints:
+- level: 1
+  text: This is a running total per employee — use SUM as a window function with PARTITION
+    BY employee_id.
+- level: 2
+  text: Add ORDER BY pay_date, monthly_salary inside the window and use ROWS BETWEEN
+    UNBOUNDED PRECEDING AND CURRENT ROW.
+- level: 3
+  text: Remember the default frame is RANGE and batches same-date peers; explicitly
+    specifying ROWS avoids that.
+- level: 4
+  text: Order the final result by employee_id, pay_date, monthly_salary.

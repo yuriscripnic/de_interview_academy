@@ -1,0 +1,21 @@
+slug: fill-missing-timestamps
+title: Fill Missing Timestamps in a Time Series
+track: python
+topic: streams-and-files
+type: coding
+difficulty: intermediate
+estimated_minutes: 18
+tags:
+- time-series
+- forward-fill
+- datetime
+engine: python
+function_name: fill_timestamps
+parameters:
+- name: points
+  type: list[list]
+- name: step_seconds
+  type: int
+return_type: list[list]
+time_complexity: O(grid size)
+space_complexity: O(grid size)

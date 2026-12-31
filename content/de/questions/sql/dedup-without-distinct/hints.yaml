@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: You need to choose one surviving row per email, not compare whole rows.
+- level: 2
+  text: Use ROW_NUMBER() with PARTITION BY email and ORDER BY updated_at DESC, id
+    DESC.
+- level: 3
+  text: Filter to rn = 1 in an outer query because you cannot filter a window function
+    in WHERE.
+- level: 4
+  text: Select id, email, updated_at and order by id ascending; do not use DISTINCT.

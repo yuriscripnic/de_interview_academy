@@ -1,0 +1,19 @@
+{
+  "data": {
+    "problemsetQuestionList": {
+      "total": 2,
+      "questions": [
+        {
+          "acRate": 45.0,
+          "difficulty": "Medium",
+          "frontendQuestionId": "176",
+          "paidOnly": false,
+          "title": "Second Highest Salary",
+          "titleSlug": "second-highest-salary",
+          "topicTags": [{"name": "Database", "slug": "database"}],
+          "status": "todo"
+        }
+      ]
+    }
+  }
+}

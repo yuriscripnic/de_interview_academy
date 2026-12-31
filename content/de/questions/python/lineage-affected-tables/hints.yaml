@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: Orient the edges as built_from -> builds to represent downstream impact.
+- level: 2
+  text: Walk all downstream tables from seed using DFS or BFS with a visited set.
+- level: 3
+  text: Use an explicit stack instead of recursion so long chains cannot hit the recursion
+    limit.
+- level: 4
+  text: Include seed, stop revisiting nodes to survive cycles, and sort the final
+    list.

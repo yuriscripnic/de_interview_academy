@@ -1,0 +1,12 @@
+hints:
+- level: 1
+  text: Build a dict keyed by tuple(row.get(k) for k in keys) storing count and total.
+- level: 2
+  text: 'For each row, coerce amount: None/missing -> 0.0, numbers/float strings ->
+    float, reject bool.'
+- level: 3
+  text: 'Sort the group keys and reshape each to {key: {...}, count: int, total: round(total,
+    6)}.'
+- level: 4
+  text: Preserve the order of keys in the output key dict and return [] for empty
+    rows.

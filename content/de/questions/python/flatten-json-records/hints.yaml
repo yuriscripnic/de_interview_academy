@@ -1,0 +1,13 @@
+hints:
+- level: 1
+  text: Recurse with a dotted prefix, appending dict keys and list indices as path
+    segments.
+- level: 2
+  text: Keep a list as a leaf when it is empty or all its elements are scalars; otherwise
+    recurse by index.
+- level: 3
+  text: Keep an empty dict as a leaf under its key; scalars/strings/None are always
+    leaves.
+- level: 4
+  text: Start each top-level record with an empty output dict and preserve input record
+    order.

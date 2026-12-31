@@ -1,0 +1,83 @@
+cases:
+- name: visible-nested
+  args:
+  - - 1
+    - - 2
+      - - 3
+        - 4
+      - 5
+    - 6
+  expected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  visible: true
+- name: visible-empty
+  args:
+  - []
+  expected: []
+  visible: true
+- name: visible-flat
+  args:
+  - - 1
+    - 2
+    - 3
+  expected:
+  - 1
+  - 2
+  - 3
+  visible: true
+- name: hidden-empty-sublists
+  args:
+  - - []
+    - - 1
+      - []
+    - 2
+  expected:
+  - 1
+  - 2
+  visible: false
+- name: hidden-deep
+  args:
+  - - - - - - 42
+  expected:
+  - 42
+  visible: false
+- name: hidden-strings-are-leaves
+  args:
+  - - a
+    - - b
+      - - c
+    - d
+  expected:
+  - a
+  - b
+  - c
+  - d
+  visible: false
+- name: hidden-decreasing
+  args:
+  - - 1
+    - - 2
+      - - 3
+        - - 4
+          - - 5
+  expected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  visible: false
+- name: hidden-none-values
+  args:
+  - - null
+    - - null
+      - []
+  expected:
+  - null
+  - null
+  visible: false

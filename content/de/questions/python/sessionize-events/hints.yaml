@@ -1,0 +1,13 @@
+hints:
+- level: 1
+  text: Parse timestamps with datetime.fromisoformat and sort events by (user_id,
+    timestamp).
+- level: 2
+  text: Walk sorted events tracking the previous timestamp per user; start a new session
+    when gap > gap_seconds.
+- level: 3
+  text: Accumulate start, end, and count per session, incrementing session_no within
+    each user.
+- level: 4
+  text: Emit [user_id, session_no, start_iso, end_iso, event_count] sorted by user
+    and start.

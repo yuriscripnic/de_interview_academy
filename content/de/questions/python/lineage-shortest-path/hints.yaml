@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: Use BFS (a queue), not DFS, because you want the minimum number of hops.
+- level: 2
+  text: Keep a parent map recording which table first discovered each table.
+- level: 3
+  text: Sort each node's outgoing neighbours before enqueueing to get lexicographic
+    tie-breaking.
+- level: 4
+  text: Reconstruct the path by walking parents back from target to source; return
+    None if target was never reached.

@@ -1,0 +1,116 @@
+cases:
+- name: visible-tie-break
+  args:
+  - - - a
+      - b
+    - - a
+      - c
+    - - b
+      - d
+    - - c
+      - d
+  - a
+  - d
+  expected:
+  - a
+  - b
+  - d
+  visible: true
+- name: visible-same-node
+  args:
+  - - - a
+      - b
+  - a
+  - a
+  expected:
+  - a
+  visible: true
+- name: visible-directed-none
+  args:
+  - - - a
+      - b
+  - b
+  - a
+  expected: null
+  visible: true
+- name: hidden-disconnected
+  args:
+  - - - a
+      - b
+    - - c
+      - d
+  - a
+  - d
+  expected: null
+  visible: false
+- name: hidden-diamond-lexicographic
+  args:
+  - - - root
+      - z
+    - - root
+      - a
+    - - z
+      - t
+    - - a
+      - t
+  - root
+  - t
+  expected:
+  - root
+  - a
+  - t
+  visible: false
+- name: hidden-shortcut
+  args:
+  - - - a
+      - b
+    - - b
+      - c
+    - - c
+      - d
+    - - a
+      - d
+  - a
+  - d
+  expected:
+  - a
+  - d
+  visible: false
+- name: hidden-longer-path-loses
+  args:
+  - - - a
+      - m
+    - - m
+      - z
+    - - a
+      - b
+    - - b
+      - c
+    - - c
+      - z
+  - a
+  - z
+  expected:
+  - a
+  - m
+  - z
+  visible: false
+- name: hidden-target-missing
+  args:
+  - - - a
+      - b
+    - - b
+      - c
+  - a
+  - zzz
+  expected: null
+  visible: false
+- name: hidden-same-absent-node
+  args:
+  - - - a
+      - b
+  - x
+  - x
+  expected:
+  - x
+  visible: false

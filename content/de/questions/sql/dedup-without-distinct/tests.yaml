@@ -1,0 +1,89 @@
+schema: 'CREATE TABLE employees (id INTEGER, email VARCHAR, updated_at DATE);
+
+  INSERT INTO employees VALUES
+
+  (1, ''alice@x.com'', DATE ''2026-10-01''),
+
+  (2, ''alice@x.com'', DATE ''2026-10-05''),
+
+  (3, ''bob@x.com'', DATE ''2026-10-02''),
+
+  (4, ''alice@x.com'', DATE ''2026-09-30''),
+
+  (5, ''carol@x.com'', DATE ''2026-10-03'');'
+cases:
+- name: visible-sample
+  expected:
+  - - 2
+    - alice@x.com
+    - '2026-10-05'
+  - - 3
+    - bob@x.com
+    - '2026-10-02'
+  - - 5
+    - carol@x.com
+    - '2026-10-03'
+  visible: true
+  order_matters: true
+- name: visible-same-date-tie
+  expected:
+  - - 2
+    - x@x.com
+    - '2026-01-01'
+  - - 3
+    - y@x.com
+    - '2026-01-02'
+  visible: true
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, email VARCHAR, updated_at DATE); INSERT
+    INTO employees VALUES (1, 'x@x.com', DATE '2026-01-01'), (2, 'x@x.com', DATE '2026-01-01'),
+    (3, 'y@x.com', DATE '2026-01-02');
+- name: hidden-no-duplicates
+  expected:
+  - - 1
+    - a@x.com
+    - '2026-01-01'
+  - - 2
+    - b@x.com
+    - '2026-01-02'
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, email VARCHAR, updated_at DATE); INSERT
+    INTO employees VALUES (1, 'a@x.com', DATE '2026-01-01'), (2, 'b@x.com', DATE '2026-01-02');
+- name: hidden-many-same-email
+  expected:
+  - - 8
+    - a@x.com
+    - '2026-03-01'
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, email VARCHAR, updated_at DATE); INSERT
+    INTO employees VALUES (5, 'a@x.com', DATE '2026-01-01'), (2, 'a@x.com', DATE '2026-03-01'),
+    (8, 'a@x.com', DATE '2026-03-01'), (7, 'a@x.com', DATE '2025-12-01');
+- name: hidden-exact-duplicate-rows
+  expected:
+  - - 1
+    - a@x.com
+    - '2026-01-01'
+  - - 2
+    - b@x.com
+    - '2026-02-01'
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, email VARCHAR, updated_at DATE); INSERT
+    INTO employees VALUES (1, 'a@x.com', DATE '2026-01-01'), (1, 'a@x.com', DATE '2026-01-01'),
+    (2, 'b@x.com', DATE '2026-02-01');
+- name: hidden-single-row
+  expected:
+  - - 42
+    - z@x.com
+    - '2026-05-05'
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, email VARCHAR, updated_at DATE); INSERT
+    INTO employees VALUES (42, 'z@x.com', DATE '2026-05-05');
+- name: hidden-empty-table
+  expected: []
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, email VARCHAR, updated_at DATE);

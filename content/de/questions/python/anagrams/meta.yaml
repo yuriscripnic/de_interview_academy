@@ -1,0 +1,21 @@
+slug: anagrams
+title: Are Two Strings Anagrams?
+track: python
+topic: data-structures
+type: coding
+difficulty: beginner
+estimated_minutes: 10
+tags:
+- strings
+- counting
+- hashing
+engine: python
+function_name: are_anagrams
+parameters:
+- name: a
+  type: str
+- name: b
+  type: str
+return_type: bool
+time_complexity: O(n)
+space_complexity: O(k)

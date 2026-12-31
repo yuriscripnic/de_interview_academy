@@ -1,0 +1,13 @@
+hints:
+- level: 1
+  text: 'A hash join fits when one side''s key index fits in memory: build a dict
+    from the right file first.'
+- level: 2
+  text: Read each file in chunks of at most chunk_size rows using a generator over
+    csv.DictReader.
+- level: 3
+  text: For each left row, look up matching right rows by left[key] and merge dicts
+    (right non-key values win).
+- level: 4
+  text: Sort the joined rows by key and serialized row JSON for deterministic output;
+    validate chunk_size.

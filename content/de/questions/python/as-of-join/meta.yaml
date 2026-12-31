@@ -1,0 +1,23 @@
+slug: as-of-join
+title: As-Of Join of Two Time-Sorted Streams
+track: python
+topic: pipelines-and-design
+type: coding
+difficulty: advanced
+estimated_minutes: 25
+tags:
+- joins
+- time-series
+- two-pointers
+engine: python
+function_name: as_of_join
+parameters:
+- name: left
+  type: list[dict]
+- name: right
+  type: list[dict]
+- name: tolerance_seconds
+  type: int
+return_type: list[dict]
+time_complexity: O(n + m)
+space_complexity: O(m)

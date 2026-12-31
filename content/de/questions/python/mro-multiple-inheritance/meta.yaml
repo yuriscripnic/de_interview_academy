@@ -1,0 +1,14 @@
+slug: mro-multiple-inheritance
+title: MRO and multiple inheritance
+track: python
+topic: python-semantics
+type: conceptual
+difficulty: intermediate
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- python-semantics
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-18

@@ -1,0 +1,146 @@
+cases:
+- name: visible-basic
+  args:
+  - - id: a
+      v: 1
+    - id: b
+      v: 2
+  - - id: b
+      v: 3
+    - id: c
+      v: 4
+  - id
+  expected:
+    inserted:
+    - id: c
+      v: 4
+    deleted:
+    - id: a
+      v: 1
+    updated:
+    - key: b
+      old:
+        id: b
+        v: 2
+      new:
+        id: b
+        v: 3
+  visible: true
+- name: visible-unchanged
+  args:
+  - - id: 1
+      v: x
+  - - id: 1
+      v: x
+  - id
+  expected:
+    inserted: []
+    deleted: []
+    updated: []
+  visible: true
+- name: visible-empty
+  args:
+  - []
+  - []
+  - id
+  expected:
+    inserted: []
+    deleted: []
+    updated: []
+  visible: true
+- name: hidden-all-inserted
+  args:
+  - []
+  - - k: b
+    - k: a
+  - k
+  expected:
+    inserted:
+    - k: a
+    - k: b
+    deleted: []
+    updated: []
+  visible: false
+- name: hidden-all-deleted
+  args:
+  - - k: 2
+    - k: 1
+  - []
+  - k
+  expected:
+    inserted: []
+    deleted:
+    - k: 1
+    - k: 2
+    updated: []
+  visible: false
+- name: hidden-mixed-sorted
+  args:
+  - - id: d
+      n: 1
+    - id: b
+      n: 1
+    - id: a
+      n: 1
+  - - id: a
+      n: 2
+    - id: c
+      n: 5
+    - id: b
+      n: 1
+  - id
+  expected:
+    inserted:
+    - id: c
+      n: 5
+    deleted:
+    - id: d
+      n: 1
+    updated:
+    - key: a
+      old:
+        id: a
+        n: 1
+      new:
+        id: a
+        n: 2
+  visible: false
+- name: hidden-nested-change
+  args:
+  - - id: x
+      tags:
+      - a
+  - - id: x
+      tags:
+      - a
+      - b
+  - id
+  expected:
+    inserted: []
+    deleted: []
+    updated:
+    - key: x
+      old:
+        id: x
+        tags:
+        - a
+      new:
+        id: x
+        tags:
+        - a
+        - b
+  visible: false
+- name: hidden-reordered-equal
+  args:
+  - - id: a
+      x: 1
+      y: 2
+  - - id: a
+      y: 2
+      x: 1
+  - id
+  expected:
+    inserted: []
+    deleted: []
+    updated: []
+  visible: false

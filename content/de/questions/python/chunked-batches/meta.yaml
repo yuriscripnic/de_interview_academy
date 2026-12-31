@@ -1,0 +1,14 @@
+slug: chunked-batches
+title: Chunk a Stream into Fixed-Size Batches
+track: python
+topic: streams-and-files
+type: coding
+difficulty: beginner
+estimated_minutes: 10
+tags:
+- generators
+- batching
+- laziness
+engine: python
+time_complexity: O(n)
+space_complexity: O(batch size)

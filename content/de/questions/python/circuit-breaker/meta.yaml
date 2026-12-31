@@ -1,0 +1,14 @@
+slug: circuit-breaker
+title: Circuit Breaker State Machine
+track: python
+topic: pipelines-and-design
+type: coding
+difficulty: advanced
+estimated_minutes: 25
+tags:
+- circuit-breaker
+- state-machine
+- resilience
+engine: python
+time_complexity: O(1) per call
+space_complexity: O(1)

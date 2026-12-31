@@ -1,0 +1,10 @@
+hints:
+- level: 1
+  text: Maintain a dict keyed by record[key] holding the best record seen so far.
+- level: 2
+  text: Compare record[ts_field] with the stored record's timestamp; replace if >=
+    to let later ties win.
+- level: 3
+  text: After the pass, return the stored records sorted by key ascending.
+- level: 4
+  text: Do not mutate the kept record dictionaries; return them unchanged.

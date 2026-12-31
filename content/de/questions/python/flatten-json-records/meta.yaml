@@ -1,0 +1,19 @@
+slug: flatten-json-records
+title: Flatten Nested JSON Records
+track: python
+topic: streams-and-files
+type: coding
+difficulty: intermediate
+estimated_minutes: 18
+tags:
+- json
+- recursion
+- schema
+engine: python
+function_name: flatten_records
+parameters:
+- name: records
+  type: list[dict]
+return_type: list[dict]
+time_complexity: O(nodes)
+space_complexity: O(nodes)

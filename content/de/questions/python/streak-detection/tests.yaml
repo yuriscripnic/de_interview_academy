@@ -1,0 +1,66 @@
+cases:
+- name: visible-basic
+  args:
+  - - '2026-01-01'
+    - '2026-01-02'
+    - '2026-01-03'
+    - '2026-01-05'
+  expected: 3
+  visible: true
+- name: visible-empty
+  args:
+  - []
+  expected: 0
+  visible: true
+- name: visible-duplicates
+  args:
+  - - '2026-01-01'
+    - '2026-01-01'
+    - '2026-01-02'
+  expected: 2
+  visible: true
+- name: hidden-leap-year
+  args:
+  - - '2024-02-28'
+    - '2024-02-29'
+    - '2024-03-01'
+  expected: 3
+  visible: false
+- name: hidden-year-boundary
+  args:
+  - - '2025-12-31'
+    - '2026-01-01'
+    - '2026-01-02'
+  expected: 3
+  visible: false
+- name: hidden-unsorted-multiple-runs
+  args:
+  - - '2026-01-10'
+    - '2026-01-03'
+    - '2026-01-04'
+    - '2026-01-05'
+    - '2026-01-20'
+  expected: 3
+  visible: false
+- name: hidden-single
+  args:
+  - - '2026-06-01'
+  expected: 1
+  visible: false
+- name: hidden-no-consecutive
+  args:
+  - - '2026-01-01'
+    - '2026-01-03'
+    - '2026-01-05'
+  expected: 1
+  visible: false
+- name: hidden-long-run
+  args:
+  - - '2026-01-01'
+    - '2026-01-02'
+    - '2026-01-03'
+    - '2026-01-04'
+    - '2026-01-06'
+    - '2026-01-07'
+  expected: 4
+  visible: false

@@ -1,0 +1,20 @@
+slug: cache-reused-summary
+title: Cache Reused Customer Summary
+track: pyspark
+topic: partitioning-and-performance
+type: coding
+difficulty: intermediate
+estimated_minutes: 15
+tags:
+- cache
+- persist
+- reuse
+- aggregation
+engine: pyspark
+function_name: customer_summary
+parameters:
+- name: orders
+  type: DataFrame
+return_type: DataFrame
+time_complexity: O(n) scan + two aggregations
+space_complexity: O(distinct customers)

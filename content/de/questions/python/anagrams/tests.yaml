@@ -1,0 +1,55 @@
+cases:
+- name: visible-listen
+  args:
+  - listen
+  - silent
+  expected: true
+  visible: true
+- name: visible-triangle
+  args:
+  - triangle
+  - integral
+  expected: true
+  visible: true
+- name: visible-same-size-wrong-counts
+  args:
+  - aab
+  - abb
+  expected: false
+  visible: true
+- name: hidden-empty
+  args:
+  - ''
+  - ''
+  expected: true
+  visible: false
+- name: hidden-case-sensitive
+  args:
+  - Listen
+  - silent
+  expected: false
+  visible: false
+- name: hidden-different-lengths
+  args:
+  - abc
+  - ab
+  expected: false
+  visible: false
+- name: hidden-repeated
+  args:
+  - aabbcc
+  - ccbbaa
+  expected: true
+  visible: false
+- name: hidden-whitespace-counts
+  args:
+  - a b
+  - 'ba '
+  expected: true
+  visible: false
+- name: hidden-count-mismatch
+  args:
+  - aaaa
+  - aaab
+  expected: false
+  visible: false

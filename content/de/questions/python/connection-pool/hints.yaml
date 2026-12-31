@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: Pre-create size connections into a queue.Queue(maxsize=size).
+- level: 2
+  text: acquire() gets a connection from the queue, checks health_check, and replaces
+    unhealthy connections via factory().
+- level: 3
+  text: Use @contextmanager with try/finally to put the connection back and update
+    in_use/max_in_use.
+- level: 4
+  text: Guard in_use updates with a Lock and validate size >= 1.

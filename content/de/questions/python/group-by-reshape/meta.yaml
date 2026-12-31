@@ -1,0 +1,21 @@
+slug: group-by-reshape
+title: Dict-as-GROUP-BY Multi-Key Aggregation
+track: python
+topic: pipelines-and-design
+type: coding
+difficulty: intermediate
+estimated_minutes: 18
+tags:
+- aggregation
+- group-by
+- dicts
+engine: python
+function_name: group_aggregate
+parameters:
+- name: rows
+  type: list[dict]
+- name: keys
+  type: list[str]
+return_type: list[dict]
+time_complexity: O(n log g)
+space_complexity: O(g)

@@ -1,0 +1,76 @@
+cases:
+- name: visible-median
+  args:
+  - - 1
+    - 2
+    - 3
+    - 4
+  - 0.5
+  expected: 2.5
+  visible: true
+- name: visible-quarter
+  args:
+  - - 10
+    - 20
+    - 30
+    - 40
+  - 0.25
+  expected: 17.5
+  visible: true
+- name: visible-single
+  args:
+  - - 5
+  - 0.9
+  expected: 5.0
+  visible: true
+- name: hidden-min
+  args:
+  - - 1
+    - 5
+    - 9
+  - 0.0
+  expected: 1.0
+  visible: false
+- name: hidden-max
+  args:
+  - - 1
+    - 5
+    - 9
+  - 1.0
+  expected: 9.0
+  visible: false
+- name: hidden-interpolation
+  args:
+  - - 0
+    - 10
+    - 20
+    - 30
+    - 40
+  - 0.3
+  expected: 12.0
+  visible: false
+- name: hidden-even-list
+  args:
+  - - 2
+    - 4
+    - 6
+    - 8
+  - 0.75
+  expected: 6.5
+  visible: false
+- name: hidden-decimals
+  args:
+  - - 1.5
+    - 2.5
+    - 3.5
+  - 0.5
+  expected: 2.5
+  visible: false
+- name: hidden-rounding
+  args:
+  - - 0
+    - 1
+    - 1
+  - 0.3333333
+  expected: 0.666667
+  visible: false

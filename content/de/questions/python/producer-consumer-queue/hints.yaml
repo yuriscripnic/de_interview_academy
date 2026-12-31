@@ -1,0 +1,12 @@
+hints:
+- level: 1
+  text: Create a queue.Queue(maxsize=max_queue_size) and worker_count consumer threads.
+- level: 2
+  text: Each consumer loops with queue.get(), processes non-sentinel items, and calls
+    task_done().
+- level: 3
+  text: Producer pushes all records, then pushes one sentinel per consumer; join threads
+    before returning.
+- level: 4
+  text: Protect the shared results list with threading.Lock and validate positive
+    sizes.

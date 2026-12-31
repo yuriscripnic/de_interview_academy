@@ -1,0 +1,12 @@
+hints:
+- level: 1
+  text: repartition(4, 'key') hash-partitions rows by key so equal keys stay in one
+    partition.
+- level: 2
+  text: Add a column with spark_partition_id() to see which partition each row lands
+    in.
+- level: 3
+  text: Group by key and count distinct partition ids as partition_count.
+- level: 4
+  text: Every key should have partition_count == 1; do not collect rows to the driver
+    to compute this.

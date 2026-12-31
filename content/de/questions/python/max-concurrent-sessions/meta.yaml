@@ -1,0 +1,19 @@
+slug: max-concurrent-sessions
+title: Max Concurrent Sessions via Sweep Line
+track: python
+topic: pipelines-and-design
+type: coding
+difficulty: intermediate
+estimated_minutes: 15
+tags:
+- sweep-line
+- intervals
+- sorting
+engine: python
+function_name: max_concurrent
+parameters:
+- name: intervals
+  type: list[list]
+return_type: int
+time_complexity: O(n log n)
+space_complexity: O(n)

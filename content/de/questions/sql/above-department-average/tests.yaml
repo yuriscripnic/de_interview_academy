@@ -1,0 +1,107 @@
+schema: 'CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+  INTEGER);
+
+  INSERT INTO employees VALUES
+
+  (1, ''Alice'', ''Engineering'', 120000),
+
+  (2, ''Bob'', ''Engineering'', 110000),
+
+  (3, ''Carol'', ''Engineering'', 110000),
+
+  (4, ''Dave'', ''Engineering'', 95000),
+
+  (5, ''Eve'', ''Engineering'', 90000),
+
+  (6, ''Frank'', ''Sales'', 80000),
+
+  (7, ''Grace'', ''Sales'', 75000),
+
+  (8, ''Heidi'', ''Sales'', 70000),
+
+  (9, ''Ivan'', ''Sales'', 60000),
+
+  (10, ''Judy'', ''HR'', 65000),
+
+  (11, ''Mallory'', ''HR'', 60000),
+
+  (12, ''Niaj'', ''HR'', 55000);'
+cases:
+- name: visible-sample
+  expected:
+  - - Alice
+    - Engineering
+    - 120000
+  - - Bob
+    - Engineering
+    - 110000
+  - - Carol
+    - Engineering
+    - 110000
+  - - Judy
+    - HR
+    - 65000
+  - - Frank
+    - Sales
+    - 80000
+  - - Grace
+    - Sales
+    - 75000
+  visible: true
+  order_matters: true
+- name: visible-strict-boundary
+  expected:
+  - - C
+    - X
+    - 30
+  visible: true
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'A', 'X', 10), (2, 'B', 'X', 20), (3,
+    'C', 'X', 30);
+- name: hidden-all-equal
+  expected: []
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'A', 'X', 50), (2, 'B', 'X', 50), (3,
+    'C', 'X', 50);
+- name: hidden-fractional-average
+  expected:
+  - - C
+    - X
+    - 12
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'A', 'X', 10), (2, 'B', 'X', 11), (3,
+    'C', 'X', 12), (4, 'D', 'Y', 100);
+- name: hidden-multiple-departments
+  expected:
+  - - A
+    - A
+    - 100
+  - - C
+    - B
+    - 200
+  - - G
+    - C
+    - 30
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'A', 'A', 100), (2, 'B', 'A', 50),
+    (3, 'C', 'B', 200), (4, 'D', 'B', 100), (5, 'E', 'B', 100), (6, 'F', 'C', 10),
+    (7, 'G', 'C', 30);
+- name: hidden-single-employee-depts
+  expected: []
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'A', 'A', 100), (2, 'B', 'B', 200);
+- name: hidden-empty-table
+  expected: []
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER);

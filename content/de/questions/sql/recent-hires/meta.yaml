@@ -1,0 +1,14 @@
+slug: recent-hires
+title: Recent Hires
+track: sql
+topic: filtering
+type: coding
+difficulty: beginner
+estimated_minutes: 12
+tags:
+- dates
+- sargability
+- filtering
+engine: sql
+time_complexity: O(n)
+space_complexity: O(1)

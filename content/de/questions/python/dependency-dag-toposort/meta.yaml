@@ -1,0 +1,22 @@
+slug: dependency-dag-toposort
+title: Topological Sort of a Dependency DAG
+track: python
+topic: pipelines-and-design
+type: coding
+difficulty: intermediate
+estimated_minutes: 20
+tags:
+- graphs
+- topological-sort
+- kahn
+- dag
+engine: python
+function_name: topo_sort
+parameters:
+- name: nodes
+  type: list[str]
+- name: edges
+  type: list[list[str]]
+return_type: list[str] | None
+time_complexity: O(V + E log V)
+space_complexity: O(V + E)

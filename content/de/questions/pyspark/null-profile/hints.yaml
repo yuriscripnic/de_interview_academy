@@ -1,0 +1,10 @@
+hints:
+- level: 1
+  text: Profile each column by counting how many rows have a null in that column.
+- level: 2
+  text: Use isNull().cast('long') and sum it in one agg across all columns.
+- level: 3
+  text: Reshape the single aggregated row into (column_name, null_count) rows in input
+    column order.
+- level: 4
+  text: Wrap the sum in coalesce(..., 0) so empty DataFrames report 0 nulls per column.

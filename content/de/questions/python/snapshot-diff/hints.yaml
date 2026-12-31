@@ -1,0 +1,10 @@
+hints:
+- level: 1
+  text: Build dicts mapping key -> record for both snapshots.
+- level: 2
+  text: Use set difference for inserted and deleted keys, sorted by key.
+- level: 3
+  text: For keys in both, compare the full records with !=; collect updates as {key,
+    old, new}.
+- level: 4
+  text: Return the three lists sorted by key; unchanged records are omitted.

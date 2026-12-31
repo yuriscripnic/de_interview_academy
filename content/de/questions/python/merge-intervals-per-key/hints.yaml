@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: Sort all spans by (key, start, end) so intervals for each key are adjacent
+    and ordered.
+- level: 2
+  text: Walk the sorted spans with a current merged interval [key, start, end].
+- level: 3
+  text: Merge when key matches and next_start <= current_end, extending current_end
+    = max(current_end, next_end).
+- level: 4
+  text: Emit the merged list sorted by key then start; return [] for empty input.

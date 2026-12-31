@@ -1,0 +1,103 @@
+cases:
+- name: visible-basic
+  args:
+  - - 1.0
+    - 2.0
+    - 3.0
+    - 4.0
+  - 2
+  expected:
+  - null
+  - 1.5
+  - 2.5
+  - 3.5
+  visible: true
+- name: visible-window-one
+  args:
+  - - 1.5
+    - 2.5
+    - 3.5
+  - 1
+  expected:
+  - 1.5
+  - 2.5
+  - 3.5
+  visible: true
+- name: visible-empty
+  args:
+  - []
+  - 3
+  expected: []
+  visible: true
+- name: hidden-window-equals-len
+  args:
+  - - 2
+    - 4
+    - 6
+  - 3
+  expected:
+  - null
+  - null
+  - 4.0
+  visible: false
+- name: hidden-window-longer
+  args:
+  - - 1
+    - 2
+  - 5
+  expected:
+  - null
+  - null
+  visible: false
+- name: hidden-rounding
+  args:
+  - - 1
+    - 2
+    - 2
+    - 1
+    - 3
+  - 3
+  expected:
+  - null
+  - null
+  - 1.666667
+  - 1.666667
+  - 2.0
+  visible: false
+- name: hidden-negative
+  args:
+  - - -2.0
+    - 0.0
+    - 2.0
+    - 4.0
+  - 3
+  expected:
+  - null
+  - null
+  - 0.0
+  - 2.0
+  visible: false
+- name: hidden-integers-as-floats
+  args:
+  - - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+  - 4
+  expected:
+  - null
+  - null
+  - null
+  - 2.5
+  - 3.5
+  - 4.5
+  visible: false
+- name: hidden-single-window
+  args:
+  - - 7
+  - 1
+  expected:
+  - 7.0
+  visible: false

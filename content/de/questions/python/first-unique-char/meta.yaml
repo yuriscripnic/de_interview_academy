@@ -1,0 +1,18 @@
+slug: first-unique-char
+title: First Unique Character
+track: python
+topic: data-structures
+type: coding
+difficulty: beginner
+estimated_minutes: 10
+tags:
+- strings
+- hashing
+engine: python
+function_name: first_unique_char
+parameters:
+- name: s
+  type: str
+return_type: str | None
+time_complexity: O(n)
+space_complexity: O(k)

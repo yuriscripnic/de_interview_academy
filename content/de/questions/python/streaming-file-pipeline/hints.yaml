@@ -1,0 +1,10 @@
+hints:
+- level: 1
+  text: Use a generator function with a with open(path) block for read_lines.
+- level: 2
+  text: In even_squares, iterate lazily over lines, strip, skip blanks, and parse
+    int.
+- level: 3
+  text: Yield x*x only when x is even; do not build a list of results.
+- level: 4
+  text: process_file should return even_squares(read_lines(path)) so no stage materializes.

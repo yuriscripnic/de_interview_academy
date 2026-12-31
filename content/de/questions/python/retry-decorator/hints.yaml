@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: 'A decorator factory needs three nested functions: retry(...) -> decorator
+    -> wrapper.'
+- level: 2
+  text: Count attempts from 1; if attempts remain, compute delay = min(max_delay,
+    base_delay * 2 ** (attempt - 1)).
+- level: 3
+  text: Apply jitter with (rng or random).uniform(0, delay) when jitter is True.
+- level: 4
+  text: Use functools.wraps and re-raise the last exception when attempts are exhausted.

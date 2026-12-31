@@ -1,0 +1,14 @@
+slug: identity-vs-equality-hashable
+title: Explain `is` vs `==` and why dict keys must be hashable
+track: python
+topic: python-semantics
+type: conceptual
+difficulty: beginner
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- python-semantics
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-3

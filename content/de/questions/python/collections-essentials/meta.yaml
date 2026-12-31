@@ -1,0 +1,14 @@
+slug: collections-essentials
+title: '`collections` essentials'
+track: python
+topic: data-structures
+type: conceptual
+difficulty: intermediate
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- data-structures
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-15

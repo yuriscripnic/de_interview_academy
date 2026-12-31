@@ -1,0 +1,14 @@
+slug: connection-pool
+title: Bounded Connection Pool with Health Checks
+track: python
+topic: concurrency
+type: coding
+difficulty: advanced
+estimated_minutes: 25
+tags:
+- pooling
+- context-manager
+- health-check
+engine: python
+time_complexity: O(1) acquire/release
+space_complexity: O(pool size)

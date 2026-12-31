@@ -1,0 +1,161 @@
+tables:
+  people:
+    schema:
+    - - id
+      - INT
+    - - name
+      - STRING
+    - - salary
+      - INT
+    - - hired
+      - STRING
+    rows:
+    - - 1
+      - Alice
+      - 120000
+      - '2026-01-10'
+    - - 2
+      - null
+      - null
+      - '2026-02-01'
+    - - 3
+      - Carol
+      - 110000
+      - null
+    - - 4
+      - Dave
+      - null
+      - '2026-03-15'
+    - - 5
+      - null
+      - 95000
+      - '2026-04-01'
+    - - 6
+      - Frank
+      - 80000
+      - '2026-05-20'
+  people_alt:
+    schema:
+    - - a
+      - INT
+    - - b
+      - STRING
+    rows:
+    - - 1
+      - x
+    - - 2
+      - y
+  people_alt_2:
+    schema:
+    - - k
+      - STRING
+    - - flag
+      - BOOLEAN
+    - - score
+      - DOUBLE
+    rows:
+    - - null
+      - true
+      - 1.5
+    - - v
+      - null
+      - null
+    - - null
+      - null
+      - 2.5
+  people_alt_3:
+    schema:
+    - - a
+      - INT
+    - - b
+      - INT
+    rows:
+    - - null
+      - null
+    - - null
+      - null
+  people_alt_4:
+    schema:
+    - - id
+      - INT
+    - - name
+      - STRING
+    rows: []
+  people_alt_5:
+    schema:
+    - - only
+      - STRING
+    rows:
+    - - x
+    - - null
+cases:
+- name: visible-sample
+  call:
+    people:
+      table: people
+  expected:
+  - - id
+    - 0
+  - - name
+    - 2
+  - - salary
+    - 2
+  - - hired
+    - 1
+  visible: true
+  order_matters: true
+- name: visible-clean
+  call:
+    people:
+      table: people_alt
+  expected:
+  - - a
+    - 0
+  - - b
+    - 0
+  visible: true
+  order_matters: true
+- name: hidden-different-schema
+  call:
+    people:
+      table: people_alt_2
+  expected:
+  - - k
+    - 2
+  - - flag
+    - 2
+  - - score
+    - 1
+  visible: false
+  order_matters: true
+- name: hidden-all-null
+  call:
+    people:
+      table: people_alt_3
+  expected:
+  - - a
+    - 2
+  - - b
+    - 2
+  visible: false
+  order_matters: true
+- name: hidden-empty
+  call:
+    people:
+      table: people_alt_4
+  expected:
+  - - id
+    - 0
+  - - name
+    - 0
+  visible: false
+  order_matters: true
+- name: hidden-single-column
+  call:
+    people:
+      table: people_alt_5
+  expected:
+  - - only
+    - 1
+  visible: false
+  order_matters: true

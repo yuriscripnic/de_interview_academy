@@ -1,0 +1,11 @@
+hints:
+- level: 1
+  text: You need per-department ranking, which is a window function with PARTITION
+    BY department.
+- level: 2
+  text: Use ROW_NUMBER() ordered by salary DESC, name ASC so ties are deterministic
+    and you get at most 3 rows per department.
+- level: 3
+  text: Compute the rank in a CTE or subquery, then filter WHERE rn <= 3 outside.
+- level: 4
+  text: Order the final output by department ASC, salary DESC, name ASC.

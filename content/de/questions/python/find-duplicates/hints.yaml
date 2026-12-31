@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Scan the list once while keeping the values you have already seen.
+- level: 2
+  text: When a value appears again, it is a duplicate — but report it only once.
+- level: 3
+  text: Keep both a seen set and a reported set to preserve first-detection order.
+- level: 4
+  text: Append to the result at the moment the duplicate is first detected.

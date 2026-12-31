@@ -1,0 +1,14 @@
+slug: token-bucket-limiter
+title: Token Bucket Rate Limiter
+track: python
+topic: concurrency
+type: coding
+difficulty: intermediate
+estimated_minutes: 20
+tags:
+- rate-limiting
+- time
+- threads
+engine: python
+time_complexity: O(1) per call
+space_complexity: O(1)

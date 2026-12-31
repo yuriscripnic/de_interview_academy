@@ -1,0 +1,158 @@
+cases:
+- name: visible-fanout
+  args:
+  - - - raw_orders
+      - stg_orders
+    - - raw_orders
+      - dim_orders
+    - - stg_orders
+      - fct_sales
+    - - dim_orders
+      - fct_sales
+    - - fct_sales
+      - mart_revenue
+  - raw_orders
+  expected:
+  - dim_orders
+  - fct_sales
+  - mart_revenue
+  - raw_orders
+  - stg_orders
+  visible: true
+- name: visible-simple
+  args:
+  - - - a
+      - b
+  - a
+  expected:
+  - a
+  - b
+  visible: true
+- name: visible-unknown-seed
+  args:
+  - - - a
+      - b
+  - z
+  expected:
+  - z
+  visible: true
+- name: hidden-cycle
+  args:
+  - - - a
+      - b
+    - - b
+      - c
+    - - c
+      - a
+    - - c
+      - d
+  - a
+  expected:
+  - a
+  - b
+  - c
+  - d
+  visible: false
+- name: hidden-diamond
+  args:
+  - - - raw
+      - stg
+    - - raw
+      - dim
+    - - stg
+      - fct
+    - - dim
+      - fct
+    - - fct
+      - mart
+  - raw
+  expected:
+  - dim
+  - fct
+  - mart
+  - raw
+  - stg
+  visible: false
+- name: hidden-chain
+  args:
+  - - - t0
+      - t1
+    - - t1
+      - t2
+    - - t2
+      - t3
+    - - t3
+      - t4
+    - - t4
+      - t5
+    - - t5
+      - t6
+    - - t6
+      - t7
+    - - t7
+      - t8
+    - - t8
+      - t9
+  - t0
+  expected:
+  - t0
+  - t1
+  - t2
+  - t3
+  - t4
+  - t5
+  - t6
+  - t7
+  - t8
+  - t9
+  visible: false
+- name: hidden-duplicate-edges
+  args:
+  - - - a
+      - b
+    - - a
+      - b
+    - - b
+      - c
+    - - a
+      - b
+  - a
+  expected:
+  - a
+  - b
+  - c
+  visible: false
+- name: hidden-middle-seed
+  args:
+  - - - a
+      - b
+    - - b
+      - c
+    - - c
+      - d
+  - b
+  expected:
+  - b
+  - c
+  - d
+  visible: false
+- name: hidden-branching
+  args:
+  - - - root
+      - x
+    - - root
+      - y
+    - - x
+      - leaf
+    - - y
+      - leaf
+    - - y
+      - z
+  - root
+  expected:
+  - leaf
+  - root
+  - x
+  - y
+  - z
+  visible: false

@@ -1,0 +1,14 @@
+slug: merge-k-sorted-files
+title: Merge K Sorted Files
+track: python
+topic: streams-and-files
+type: coding
+difficulty: intermediate
+estimated_minutes: 20
+tags:
+- heapq
+- k-way-merge
+- external-sort
+engine: python
+time_complexity: O(N log k)
+space_complexity: O(k)

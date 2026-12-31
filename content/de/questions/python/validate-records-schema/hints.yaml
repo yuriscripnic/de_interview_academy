@@ -1,0 +1,13 @@
+hints:
+- level: 1
+  text: Iterate schema fields in order for each record and append reason strings to
+    a per-record list.
+- level: 2
+  text: Check missing required fields first, then type, then constraints (min/max
+    or min_length).
+- level: 3
+  text: 'Remember bool is an int subclass: reject bools for int/float, and skip constraints
+    after a type error.'
+- level: 4
+  text: Return valid records and errors with original indices; never raise on a bad
+    record.

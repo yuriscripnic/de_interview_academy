@@ -1,0 +1,127 @@
+"""Problem hint, run, and mistake endpoints."""
+
+from dataclasses import asdict
+
+from fastapi import APIRouter, Depends, HTTPException
+
+from app.config import Settings
+from app.dsa.api.deps import get_progress_service, get_settings
+from app.dsa.schemas.catalog import HintOut
+from app.dsa.schemas.profile import ProfileOut
+from app.dsa.schemas.run import (
+    CodeDraftRequest,
+    MistakeOut,
+    MistakeRequest,
+    ProgressOut,
+    RunRequest,
+    RunResponse,
+    RunSummaryOut,
+)
+from app.dsa.services.grading import case_specs, redact_for_client, run_error
+from app.dsa.services.progress import HintOrderError, ProgressService
+from app.shared.services.runner import SubprocessRunner
+
+router = APIRouter(prefix="/api/dsa", tags=["problems"])
+
+
+@router.post("/problems/{slug}/hints/{level}", response_model=HintOut)
+async def reveal_hint(
+    slug: str,
+    level: int,
+    service: ProgressService = Depends(get_progress_service),
+) -> HintOut:
+    try:
+        text = await service.reveal_hint(slug, level)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="problem not found") from exc
+    except HintOrderError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return HintOut(level=level, text=text)
+
+
+@router.post("/problems/{slug}/run", response_model=RunResponse)
+async def run_problem(
+    slug: str,
+    request: RunRequest,
+    service: ProgressService = Depends(get_progress_service),
+    settings: Settings = Depends(get_settings),
+) -> RunResponse:
+    try:
+        problem = service.content.problem(slug)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="problem not found") from exc
+
+    if len(request.code.encode("utf-8")) > 65536:
+        raise HTTPException(status_code=413, detail="solution code exceeds 64 KiB")
+
+    runner = SubprocessRunner()
+    result = await runner.run(
+        request.code,
+        case_specs(problem, visible_only=request.mode == "run"),
+        timeout_s=settings.runner_timeout_s,
+    )
+    outcome = await service.record_submission(
+        problem, request.code, request.mode, result
+    )
+    progress = await service.progress_for(slug)
+    return RunResponse(
+        attempt_id=outcome.attempt_id,
+        status=result.status,
+        cases=redact_for_client(result.cases),
+        summary=RunSummaryOut(
+            total=len(result.cases),
+            passed=sum(1 for case in result.cases if case.passed),
+            failed=sum(1 for case in result.cases if not case.passed),
+            duration_ms=result.duration_ms,
+        ),
+        xp_awarded=outcome.xp_awarded,
+        mistake_type=outcome.mistake_type,
+        profile=ProfileOut(**asdict(outcome.profile)),
+        progress=ProgressOut(**asdict(progress)),
+        error=run_error(result),
+        stdout=result.stdout,
+        stderr=result.stderr,
+    )
+
+
+@router.put("/problems/{slug}/code", status_code=204)
+async def save_code_draft(
+    slug: str,
+    request: CodeDraftRequest,
+    service: ProgressService = Depends(get_progress_service),
+) -> None:
+    try:
+        service.content.problem(slug)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="problem not found") from exc
+    if len(request.code.encode("utf-8")) > 65536:
+        raise HTTPException(status_code=413, detail="solution code exceeds 64 KiB")
+    await service.save_draft(slug, request.code)
+
+
+@router.post("/problems/{slug}/mistakes", response_model=MistakeOut)
+async def classify_mistake(
+    slug: str,
+    request: MistakeRequest,
+    service: ProgressService = Depends(get_progress_service),
+) -> MistakeOut:
+    try:
+        service.content.problem(slug)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="problem not found") from exc
+    try:
+        mistake = await service.add_manual_mistake(
+            slug, request.attempt_id, request.type, request.note
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return MistakeOut(
+        id=mistake.id,
+        problem_slug=mistake.problem_slug,
+        attempt_id=mistake.attempt_id,
+        type=mistake.type,
+        source=mistake.source,
+        note=mistake.note,
+    )

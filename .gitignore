@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data and secrets
+data/
+.env
+scrap_data/
+backend/.tools/
+
+# Frontend
+node_modules/
+dist/
+
+# Tooling scratch
+.superpowers/
+.DS_Store

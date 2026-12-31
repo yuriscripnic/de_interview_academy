@@ -1,0 +1,19 @@
+slug: null-profile
+title: Null Profile
+track: pyspark
+topic: missing-data
+type: coding
+difficulty: intermediate
+estimated_minutes: 12
+tags:
+- nulls
+- aggregation
+- schema
+engine: pyspark
+function_name: null_profile
+parameters:
+- name: people
+  type: DataFrame
+return_type: DataFrame
+time_complexity: O(n) single pass
+space_complexity: O(columns)

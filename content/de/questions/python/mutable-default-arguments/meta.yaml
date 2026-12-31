@@ -1,0 +1,14 @@
+slug: mutable-default-arguments
+title: Explain the mutable default argument pitfall and how to fix it
+track: python
+topic: python-semantics
+type: conceptual
+difficulty: beginner
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- python-semantics
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-1

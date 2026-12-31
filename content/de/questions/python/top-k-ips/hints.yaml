@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Extract the first whitespace token of each non-blank line as the IP.
+- level: 2
+  text: Count occurrences per IP in a dict across all lines.
+- level: 3
+  text: Sort by (-count, ip) to get count descending with IP ascending tie-break.
+- level: 4
+  text: Return the first k items as [ip, count] pairs; return [] for k <= 0.

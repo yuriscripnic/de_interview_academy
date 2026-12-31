@@ -1,0 +1,156 @@
+schema: 'CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+  INTEGER);
+
+  INSERT INTO employees VALUES
+
+  (1, ''Alice'', ''Engineering'', 120000),
+
+  (2, ''Bob'', ''Engineering'', 110000),
+
+  (3, ''Carol'', ''Engineering'', 110000),
+
+  (4, ''Dave'', ''Engineering'', 95000),
+
+  (5, ''Eve'', ''Engineering'', 90000),
+
+  (6, ''Frank'', ''Sales'', 80000),
+
+  (7, ''Grace'', ''Sales'', 75000),
+
+  (8, ''Heidi'', ''Sales'', 70000),
+
+  (9, ''Ivan'', ''Sales'', 60000),
+
+  (10, ''Judy'', ''HR'', 65000),
+
+  (11, ''Mallory'', ''HR'', 60000),
+
+  (12, ''Niaj'', ''HR'', 55000);'
+cases:
+- name: visible-sample
+  expected:
+  - - Engineering
+    - Alice
+    - 120000
+  - - Engineering
+    - Bob
+    - 110000
+  - - Engineering
+    - Carol
+    - 110000
+  - - HR
+    - Judy
+    - 65000
+  - - HR
+    - Mallory
+    - 60000
+  - - HR
+    - Niaj
+    - 55000
+  - - Sales
+    - Frank
+    - 80000
+  - - Sales
+    - Grace
+    - 75000
+  - - Sales
+    - Heidi
+    - 70000
+  visible: true
+  order_matters: true
+- name: visible-two-employees
+  expected:
+  - - Ops
+    - Zoe
+    - 100
+  - - Ops
+    - Yan
+    - 90
+  visible: true
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'Zoe', 'Ops', 100), (2, 'Yan', 'Ops',
+    90);
+- name: hidden-ties-name-break
+  expected:
+  - - A
+    - Zed
+    - 100
+  - - A
+    - Abe
+    - 90
+  - - A
+    - Amy
+    - 90
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'Zed', 'A', 100), (2, 'Mia', 'A', 90),
+    (3, 'Abe', 'A', 90), (4, 'Amy', 'A', 90), (5, 'Bob', 'A', 80);
+- name: hidden-multiple-departments
+  expected:
+  - - X
+    - X1
+    - 50
+  - - X
+    - X2
+    - 40
+  - - Y
+    - Y1
+    - 30
+  - - Z
+    - Z1
+    - 70
+  - - Z
+    - Z2
+    - 60
+  - - Z
+    - Z3
+    - 50
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'X1', 'X', 50), (2, 'X2', 'X', 40),
+    (3, 'Y1', 'Y', 30), (4, 'Z1', 'Z', 70), (5, 'Z2', 'Z', 60), (6, 'Z3', 'Z', 50),
+    (7, 'Z4', 'Z', 45);
+- name: hidden-verified-tie-boundary
+  expected:
+  - - D
+    - A
+    - 200
+  - - D
+    - B
+    - 200
+  - - D
+    - C
+    - 200
+  - - E
+    - E
+    - 10
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'A', 'D', 200), (2, 'B', 'D', 200),
+    (3, 'C', 'D', 200), (4, 'D', 'D', 200), (5, 'E', 'E', 10);
+- name: hidden-empty-table
+  expected: []
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER);
+- name: hidden-single-department-many
+  expected:
+  - - R
+    - E
+    - 50
+  - - R
+    - D
+    - 40
+  - - R
+    - B
+    - 30
+  visible: false
+  order_matters: true
+  schema: CREATE TABLE employees (id INTEGER, name VARCHAR, department VARCHAR, salary
+    INTEGER); INSERT INTO employees VALUES (1, 'A', 'R', 10), (2, 'B', 'R', 30), (3,
+    'C', 'R', 20), (4, 'D', 'R', 40), (5, 'E', 'R', 50);

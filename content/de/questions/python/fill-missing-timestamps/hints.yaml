@@ -1,0 +1,12 @@
+hints:
+- level: 1
+  text: Parse ISO timestamps with datetime.fromisoformat and step a grid with timedelta(seconds=step_seconds).
+- level: 2
+  text: Keep a pointer over the sorted input points and update the current value while
+    point_ts <= grid_ts.
+- level: 3
+  text: Emit [grid_ts.isoformat(), current_value] for each grid step up to the last
+    timestamp.
+- level: 4
+  text: If the last timestamp is not on the grid, append one final row at the last
+    timestamp with its value; validate step > 0.

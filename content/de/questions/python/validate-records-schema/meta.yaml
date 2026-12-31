@@ -1,0 +1,21 @@
+slug: validate-records-schema
+title: Validate Records Against a Schema
+track: python
+topic: streams-and-files
+type: coding
+difficulty: intermediate
+estimated_minutes: 20
+tags:
+- validation
+- schemas
+- error-reporting
+engine: python
+function_name: validate_records
+parameters:
+- name: records
+  type: list[dict]
+- name: schema
+  type: dict
+return_type: dict
+time_complexity: O(records * fields)
+space_complexity: O(records)

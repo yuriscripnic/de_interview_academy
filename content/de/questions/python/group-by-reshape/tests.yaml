@@ -1,0 +1,164 @@
+cases:
+- name: visible-basic
+  args:
+  - - dept: eng
+      team: a
+      amount: 10
+    - dept: eng
+      team: a
+      amount: 5
+    - dept: sales
+      team: b
+      amount: 7
+  - - dept
+    - team
+  expected:
+  - key:
+      dept: eng
+      team: a
+    count: 2
+    total: 15.0
+  - key:
+      dept: sales
+      team: b
+    count: 1
+    total: 7.0
+  visible: true
+- name: visible-empty
+  args:
+  - []
+  - - k
+  expected: []
+  visible: true
+- name: visible-missing-amount
+  args:
+  - - k: a
+    - k: a
+      amount: null
+  - - k
+  expected:
+  - key:
+      k: a
+    count: 2
+    total: 0.0
+  visible: true
+- name: hidden-numeric-strings
+  args:
+  - - k: a
+      amount: '2.5'
+    - k: a
+      amount: 1.5
+  - - k
+  expected:
+  - key:
+      k: a
+    count: 2
+    total: 4.0
+  visible: false
+- name: hidden-multi-key-sort
+  args:
+  - - b: 2
+      a: x
+      amount: 1
+    - b: 1
+      a: z
+      amount: 2
+    - b: 2
+      a: a
+      amount: 3
+    - b: 1
+      a: z
+      amount: 4
+  - - b
+    - a
+  expected:
+  - key:
+      b: 1
+      a: z
+    count: 2
+    total: 6.0
+  - key:
+      b: 2
+      a: a
+    count: 1
+    total: 3.0
+  - key:
+      b: 2
+      a: x
+    count: 1
+    total: 1.0
+  visible: false
+- name: hidden-negative-and-zero
+  args:
+  - - k: a
+      amount: -5
+    - k: a
+      amount: 5
+    - k: b
+      amount: 0
+  - - k
+  expected:
+  - key:
+      k: a
+    count: 2
+    total: 0.0
+  - key:
+      k: b
+    count: 1
+    total: 0.0
+  visible: false
+- name: hidden-rounding
+  args:
+  - - k: a
+      amount: 0.1
+    - k: a
+      amount: 0.2
+    - k: a
+      amount: 0.3
+  - - k
+  expected:
+  - key:
+      k: a
+    count: 3
+    total: 0.6
+  visible: false
+- name: hidden-missing-key-value
+  args:
+  - - a: null
+      b: 1
+      amount: 2
+    - a: null
+      b: 1
+      amount: 3
+  - - a
+    - b
+  expected:
+  - key:
+      a: null
+      b: 1
+    count: 2
+    total: 5.0
+  visible: false
+- name: hidden-single-field-string-keys
+  args:
+  - - id: c
+      amount: 1
+    - id: a
+      amount: 2
+    - id: b
+      amount: 3
+  - - id
+  expected:
+  - key:
+      id: a
+    count: 1
+    total: 2.0
+  - key:
+      id: b
+    count: 1
+    total: 3.0
+  - key:
+      id: c
+    count: 1
+    total: 1.0
+  visible: false

@@ -1,0 +1,14 @@
+slug: free-threaded-cpython
+title: Free-threaded CPython (PEP 703) and `InterpreterPoolExecutor`
+track: python
+topic: concurrency
+type: conceptual
+difficulty: advanced
+estimated_minutes: 5
+tags:
+- conceptual
+- python
+- concurrency
+source:
+  name: study_DE_interviews
+  ref: python/study-guide-python.md#section-21

@@ -1,0 +1,19 @@
+slug: lru-cache
+title: LRU Cache
+track: python
+topic: data-structures
+type: coding
+difficulty: intermediate
+estimated_minutes: 25
+tags:
+- design
+- hash-map
+- linked-list
+engine: python
+function_name: LRUCache
+parameters:
+- name: capacity
+  type: int
+return_type: LRUCache
+time_complexity: O(1) per get/put
+space_complexity: O(capacity)

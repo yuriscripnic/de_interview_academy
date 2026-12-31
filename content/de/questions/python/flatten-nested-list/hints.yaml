@@ -1,0 +1,9 @@
+hints:
+- level: 1
+  text: Decide whether an item is a list to recurse; everything else is a leaf.
+- level: 2
+  text: In the recursive version, extend the result with the recursive call's output.
+- level: 3
+  text: For an iterative version, use a stack and push children in reverse order.
+- level: 4
+  text: Treat strings as leaves — do not iterate into them.
